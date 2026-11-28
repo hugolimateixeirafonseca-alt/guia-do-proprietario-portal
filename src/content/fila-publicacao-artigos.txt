@@ -3,3 +3,33 @@
 # Fila reconciliada em 2026-09-09 pela chegada verificável no Git.
 
 # Lote editorial de 21-10-2026. Manter a publicação de um artigo por execução.
+acionar-garantia-eletrodomestico.mdx
+ar-condicionado-fachada-condominio.mdx
+areas-imovel-anuncio-caderneta.mdx
+calcario-agua-filtro-descalcificador.mdx
+caudal-duche-medir-reduzir.mdx
+comparar-propostas-compra-casa.mdx
+consumo-eletrico-casa-noite.mdx
+despesas-incluidas-renda-quarto.mdx
+elevador-condominio-res-do-chao-despesas.mdx
+entrega-chaves-escritura-venda.mdx
+fatura-luz-leitura-estimada.mdx
+garagem-subterranea-inundacao.mdx
+imi-ano-da-venda.mdx
+inventario-entrada-casa-arrendada.mdx
+leitura-contador-agua-mudanca.mdx
+maquina-secar-roupa-custo-ciclo.mdx
+obras-antes-arrendar-deduzir-irs.mdx
+paineis-solares-partilhados-condominio.mdx
+potencia-contratada-escolher.mdx
+preparar-casa-sismo.mdx
+quota-extraordinaria-venda-apartamento.mdx
+radao-casa-medir.mdx
+retoma-eletrodomesticos-velhos.mdx
+sombra-exterior-janelas-calor.mdx
+suspeita-amianto-telhado-obra.mdx
+tarifa-bi-horaria-compensa.mdx
+temperatura-frigorifico-medir.mdx
+verificar-fibra-morada-casa.mdx
+votar-assembleia-condominio-procuracao.mdx
+wifi-fraco-quarto-diagnostico.mdx
