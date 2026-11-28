@@ -26,3 +26,11 @@ test('expiry digest adapter renders several pending requests in one email with i
  const e=render({...payload,event_type:'lead_expiring',data});assert.match(e.subject,/2 pedidos/);assert.match(e.text,/5 dias/);assert.match(e.text,/4 dias/);assert.match(e.text,/t=PERSONAL/);assert.equal((e.html.match(/class="request-cta"/g)||[]).length,2);
  assert.throws(()=>render({...payload,event_type:'lead_expiring',data:{...data,requests:[{...request,obtained:1,daysRemaining:5}],total:1}}));
 });
+test('offer workflow includes a first Flash invitation only when supplied by policy',()=>{
+ const p={...payload,event_type:'Oferta-20',data:{copyVersion:'v2',workflowKind:'Oferta-20',includeFlash:true}};
+ const first=render(p),existing=render({...p,data:{...p.data,includeFlash:false}});
+ assert.match(first.text,/20 €/);
+ assert.match(first.text,/O seu convite para a Campanha Flash/);
+ assert.match(first.text,/#saldo/);
+ assert.doesNotMatch(existing.text,/O seu convite para a Campanha Flash/);
+});

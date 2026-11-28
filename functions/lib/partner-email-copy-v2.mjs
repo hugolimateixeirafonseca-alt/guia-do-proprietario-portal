@@ -3,7 +3,7 @@ import {renderPlannedPartnerEmail} from './partner-planned-emails.mjs';
 import {renderEmailLayout,emailCard,emailParagraph as p,emailButton,emailLink,escapeEmailHtml as esc} from './partner-email-layout.mjs';
 export const V2_REVIEW_IDS=['P1','P4','Resumo','Candidatura'];
 export const V2_ADDITION_IDS=['Inativo','Oferta-individual','C1-partilhada','C1-exclusiva','C2','C3','C4','C5','C6','Interesse-5','Interesse-15','Candidatura-admin'];
-export const V2_REMAINING_IDS=['P5','P6','P7','P8','P9','P10','P11','P12','Sem-acesso','Gratis-por-usar','Feedback-atual','Gratis-esgotados','Carregamentos-pausados','Partilhado-outro','Pedido-termina','Pedidos-terminam','Cliente-sem-contactos','Z1'];
+export const V2_REMAINING_IDS=['Oferta-20','P5','P6','P7','P8','P9','P10','P11','P12','Sem-acesso','Gratis-por-usar','Feedback-atual','Gratis-esgotados','Carregamentos-pausados','Partilhado-outro','Pedido-termina','Pedidos-terminam','Cliente-sem-contactos','Z1'];
 const euro=n=>{if(!Number.isSafeInteger(n)||n<=0)throw Error('invalid_account_price');return (n/100).toFixed(2).replace('.',',')+' €';};
 function personal(value){const u=new URL(value);if(u.protocol!=='https:'||!['parceiros.guiadoproprietario.pt','engagement-test.guia-do-proprietario-parceiros.pages.dev'].includes(u.hostname)||u.port||u.username||u.password||!u.searchParams.get('t'))throw Error('invalid_personal_link');return u;}
 const path=(value,hash)=>{const u=personal(value);u.hash=hash;return u.toString();};
@@ -185,6 +185,18 @@ export function renderEmailCopyV2Remaining(id,data){
  const contact=label=>button={label,url:requestUrl()};
  const right=()=>{if(data.rightGranted!==true||!['partilhado','exclusivo'].includes(data.contactType))throw Error('right_not_confirmed');};
  switch(id){
+ case 'Oferta-20':
+  subject='Um contacto de bónus no seu próximo carregamento';
+  preview=data.includeFlash===true?'Conheça o bónus de carregamento e o seu convite para a Campanha Flash.':'Carregue pelo menos 20 € e receba mais um contacto.';
+  title='Mais um contacto para procurar novos clientes';
+  paragraph('Ao carregar pelo menos 20 €, recebe um contacto partilhado de bónus. Pode escolher um pedido de limpeza disponível na sua zona e usar esse contacto quando quiser avançar.');
+  paragraph('Para voltar a receber o bónus durante a oferta, use o anterior e gaste o saldo desse ciclo até sobrar menos do que custa o contacto mais barato. O valor que sobrar fica na sua conta.');
+  if(data.includeFlash===true){
+   block('O seu convite para a Campanha Flash','Se preferir experimentar a garantia, o primeiro carregamento deve ser de exatamente 15 €. Adquira cinco contactos partilhados pagos no prazo de 15 dias e contacte cada cliente nas primeiras 48 horas. Se nenhum deles resultar num serviço fechado, pode pedir a devolução entre o 14.º e o 21.º dia após obter o quinto contacto. Oferta para limpezas a particulares na Grande Lisboa e Margem Sul, sujeita às condições e vagas disponíveis.');
+  }else{
+   paragraph('Caso esteja a considerar a Campanha Flash, tenha em conta que a adesão à garantia exige um primeiro carregamento de exatamente 15 €.');
+  }
+  action('Ver as opções na minha área','saldo');break;
  case 'P5':
   if(data.bonusGranted!==true||!Number.isSafeInteger(data.amount)||data.amount<1500)throw Error('bonus_not_confirmed');
   if(!Number.isSafeInteger(data.freeContacts)||data.freeContacts<0)throw Error('invalid_free_count');
