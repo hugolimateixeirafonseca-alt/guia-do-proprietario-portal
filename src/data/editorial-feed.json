@@ -1,11 +1,11 @@
 {
   "version": 2,
-  "generatedAt": "2026-11-29T08:04:17.743Z",
+  "generatedAt": "2026-11-29T16:54:07.097Z",
   "description": "Estado editorial público do Guia do Proprietário. Exclui as páginas programáticas de IMI e preços por concelho.",
   "summary": {
     "planned": 88,
     "written": 187,
-    "published": 157,
+    "published": 158,
     "newsOnline": 21
   },
   "articles": [
@@ -1664,14 +1664,14 @@
       "priority": null,
       "channel": null,
       "level": "essencial",
-      "status": "written",
+      "status": "published",
       "planned": false,
       "written": true,
-      "published": false,
+      "published": true,
       "file": "acionar-garantia-eletrodomestico.mdx",
       "arrivedAt": "2026-11-28T14:45:10Z",
-      "publishedAt": null,
-      "url": null
+      "publishedAt": "2026-11-29T08:01:23Z",
+      "url": "https://guiadoproprietario.pt/casa/acionar-garantia-eletrodomestico/"
     },
     {
       "id": "EXTRA-062",
