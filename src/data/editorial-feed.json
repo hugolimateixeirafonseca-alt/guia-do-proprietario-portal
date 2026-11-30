@@ -1,11 +1,11 @@
 {
   "version": 2,
-  "generatedAt": "2026-11-30T08:04:18.934Z",
+  "generatedAt": "2026-11-30T08:07:53.549Z",
   "description": "Estado editorial público do Guia do Proprietário. Exclui as páginas programáticas de IMI e preços por concelho.",
   "summary": {
     "planned": 88,
     "written": 187,
-    "published": 158,
+    "published": 159,
     "newsOnline": 21
   },
   "articles": [
@@ -1472,14 +1472,14 @@
       "priority": null,
       "channel": null,
       "level": "detalhado",
-      "status": "written",
+      "status": "published",
       "planned": false,
       "written": true,
-      "published": false,
+      "published": true,
       "file": "ar-condicionado-fachada-condominio.mdx",
       "arrivedAt": "2026-11-28T14:45:10Z",
-      "publishedAt": null,
-      "url": null
+      "publishedAt": "2026-11-30T08:01:33Z",
+      "url": "https://guiadoproprietario.pt/condominio/ar-condicionado-fachada-condominio/"
     },
     {
       "id": "EXTRA-039",
