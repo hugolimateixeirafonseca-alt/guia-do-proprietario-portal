@@ -1,11 +1,11 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-02T08:04:17.833Z",
+  "generatedAt": "2026-12-02T08:06:35.080Z",
   "description": "Estado editorial público do Guia do Proprietário. Exclui as páginas programáticas de IMI e preços por concelho.",
   "summary": {
     "planned": 88,
     "written": 187,
-    "published": 160,
+    "published": 161,
     "newsOnline": 21
   },
   "articles": [
@@ -1488,14 +1488,14 @@
       "priority": null,
       "channel": null,
       "level": "essencial",
-      "status": "written",
+      "status": "published",
       "planned": false,
       "written": true,
-      "published": false,
+      "published": true,
       "file": "calcario-agua-filtro-descalcificador.mdx",
       "arrivedAt": "2026-11-28T14:45:10Z",
-      "publishedAt": null,
-      "url": null
+      "publishedAt": "2026-12-02T08:01:38Z",
+      "url": "https://guiadoproprietario.pt/casa/calcario-agua-filtro-descalcificador/"
     },
     {
       "id": "EXTRA-058",
