@@ -1,11 +1,11 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-05T08:04:02.169Z",
+  "generatedAt": "2026-12-05T08:06:33.326Z",
   "description": "Estado editorial público do Guia do Proprietário. Exclui as páginas programáticas de IMI e preços por concelho.",
   "summary": {
     "planned": 88,
     "written": 187,
-    "published": 163,
+    "published": 164,
     "newsOnline": 21
   },
   "articles": [
@@ -1760,14 +1760,14 @@
       "priority": null,
       "channel": null,
       "level": "essencial",
-      "status": "written",
+      "status": "published",
       "planned": false,
       "written": true,
-      "published": false,
+      "published": true,
       "file": "consumo-eletrico-casa-noite.mdx",
       "arrivedAt": "2026-11-28T14:45:10Z",
-      "publishedAt": null,
-      "url": null
+      "publishedAt": "2026-12-05T08:01:22Z",
+      "url": "https://guiadoproprietario.pt/casa/consumo-eletrico-casa-noite/"
     },
     {
       "id": "EXTRA-043",
