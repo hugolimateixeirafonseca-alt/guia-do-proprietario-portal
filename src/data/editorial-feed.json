@@ -1,11 +1,11 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-08T08:04:25.363Z",
+  "generatedAt": "2026-12-08T08:08:15.436Z",
   "description": "Estado editorial público do Guia do Proprietário. Exclui as páginas programáticas de IMI e preços por concelho.",
   "summary": {
     "planned": 88,
     "written": 187,
-    "published": 165,
+    "published": 166,
     "newsOnline": 21
   },
   "articles": [
@@ -1600,14 +1600,14 @@
       "priority": null,
       "channel": null,
       "level": "detalhado",
-      "status": "written",
+      "status": "published",
       "planned": false,
       "written": true,
-      "published": false,
+      "published": true,
       "file": "elevador-condominio-res-do-chao-despesas.mdx",
       "arrivedAt": "2026-11-28T14:45:10Z",
-      "publishedAt": null,
-      "url": null
+      "publishedAt": "2026-12-08T08:01:41Z",
+      "url": "https://guiadoproprietario.pt/condominio/elevador-condominio-res-do-chao-despesas/"
     },
     {
       "id": "EXTRA-050",
