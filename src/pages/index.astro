@@ -37,23 +37,27 @@ const perguntasDoDia = [
 });
 ---
 <BaseLayout>
-  <section class="hero">
-    <div class="container hero-visual">
-      <picture class="hero-picture">
-        <source media="(max-width: 768px)" srcset="/imagens/hero-home-mobile.avif" type="image/avif" />
-        <source media="(max-width: 768px)" srcset="/imagens/hero-home-mobile.webp" type="image/webp" />
-        <source srcset="/imagens/hero-home.avif" type="image/avif" />
-        <img src="/imagens/hero-home.webp" width="1600" height="900" fetchpriority="high" alt="Rua de bairro portuguesa com casas de azulejo, varandas e telhados vermelhos" />
-      </picture>
-      <div class="hero-content">
-        <p class="eyebrow">GUIA DO PROPRIETÁRIO</p>
-        <h1>Tudo o que precisa de saber sobre a sua casa, num só sítio.</h1>
-        <p class="hero-copy">Comprar, vender, arrendar, procurar casa, fazer obras ou tratar de impostos. Tudo o que dá trabalho numa casa, explicado.</p>
-        <div class="hero-actions">
-          <a class="button" href="#sua-situacao">A sua situação</a>          <a class="button secondary" href="#mais-recentes">Artigos mais recentes</a>
-          <a class="button secondary" href="#este-mes">Calendário</a>
-        </div>
+  <section class="home-start" aria-labelledby="home-start-title">
+    <div class="container">
+      <h1 id="home-start-title">O que precisa de tratar em casa?</h1>
+      <div class="home-start-grid">
+        <a class="home-start-card home-start-primary" href="/servicos-limpeza/">
+          <h2>Precisa de uma limpeza?</h2>
+          <p>Peça propostas a profissionais da sua zona para uma limpeza regular, profunda ou pós-obras. O pedido é gratuito e sem compromisso.</p>
+          <span>Pedir orçamento de limpeza <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="home-start-card home-start-partners" href="https://parceiros.guiadoproprietario.pt/aderir">
+          <h2>Presta serviços de limpeza?</h2>
+          <p>Candidate-se à rede e consulte pedidos na sua zona após aprovação.</p>
+          <span>Ver condições de adesão <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="home-start-card" href="/simuladores/valor-liquido-venda/">
+          <h2>Quanto lhe sobra se vender a casa?</h2>
+          <p>Estime quanto poderá receber depois da comissão, do crédito e de outros custos.</p>
+          <span>Simular o valor líquido <span aria-hidden="true">→</span></span>
+        </a>
       </div>
+      <a class="home-start-search" href="/pesquisa/">Pesquisar no Guia <span aria-hidden="true">→</span></a>
     </div>
   </section>
 
@@ -170,3 +174,101 @@ const perguntasDoDia = [
 
   {NEWSLETTER_ATIVA && <Newsletter />}
 </BaseLayout>
+
+<style>
+  .home-start {
+    padding: clamp(24px, 4.5vw, 64px) 0 clamp(24px, 3.5vw, 52px);
+    background: linear-gradient(120deg, var(--cream), var(--green-soft));
+  }
+  .home-start h1 {
+    margin: 0 0 clamp(16px, 2.4vw, 28px);
+    font-size: clamp(28px, 4vw, 54px);
+    text-wrap: balance;
+  }
+  .home-start-grid {
+    display: grid;
+    grid-template-columns: 1.24fr 1fr 1fr;
+    gap: clamp(12px, 1.5vw, 20px);
+  }
+  .home-start-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 0;
+    padding: clamp(18px, 2.2vw, 32px);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    color: var(--ink);
+    background: var(--paper);
+    text-decoration: none;
+  }
+  .home-start-primary {
+    border-color: var(--green-dark);
+    color: white;
+    background: var(--green-dark);
+  }
+  .home-start-partners {
+    border-color: #ded0b3;
+    background: #faf4e5;
+  }
+  .home-start-card h2 {
+    margin: 0;
+    font-size: clamp(21px, 2.25vw, 34px);
+    text-wrap: balance;
+  }
+  .home-start-card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: .95rem;
+    line-height: 1.5;
+  }
+  .home-start-primary p {
+    color: #e4f2ee;
+  }
+  .home-start-card > span {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 6px;
+    color: var(--green-dark);
+    font-size: .92rem;
+    font-weight: 750;
+  }
+  .home-start-primary > span {
+    color: #fff3d4;
+  }
+  .home-start-card:hover > span {
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+  .home-start-card:focus-visible,
+  .home-start-search:focus-visible {
+    outline: 3px solid var(--green-dark);
+    outline-offset: 3px;
+  }
+  .home-start-search {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    margin-top: 8px;
+    color: var(--green-dark);
+    font-size: .92rem;
+    font-weight: 750;
+    text-underline-offset: .2em;
+  }
+  @media (max-width: 768px) {
+    .home-start-grid {
+      grid-template-columns: 1fr;
+    }
+    .home-start-card {
+      gap: 7px;
+      padding: 14px 16px;
+    }
+    .home-start-card > span {
+      padding-top: 2px;
+    }
+  }
+</style>
