@@ -1,0 +1,144 @@
+---
+import Squeeze from '../../layouts/Squeeze.astro';
+import { CONSENT_TEXT, ENERGY_ANALYSIS_CONSENT_VERSION } from '../../data/consent';
+
+export function getStaticPaths() {
+  return ['a', 'b', 'c', 'd'].map(variante => ({ params: { variante } }));
+}
+
+const variant = Astro.params.variante;
+const consent = CONSENT_TEXT[ENERGY_ANALYSIS_CONSENT_VERSION];
+const benefits = [
+  ['Perceba o que está a pagar', 'Veja como o consumo, a potência contratada e o tarifário pesam na sua fatura.'],
+  ['Avalie outras opções', 'Perceba se faz sentido rever o seu tarifário de eletricidade ou gás natural.'],
+  ['Decida ao seu ritmo', 'Pedir uma análise é gratuito e não implica mudar de fornecedor.'],
+];
+const questions = [
+  ['Quanto custa a análise?', 'O pedido de análise é gratuito e sem compromisso.'],
+  ['O que preciso de enviar?', 'Nesta página pedimos apenas o seu contacto. Tenha uma fatura recente à mão quando lhe ligarmos.'],
+  ['Vou ter de mudar de fornecedor?', 'Não. A análise ajuda-o a avaliar opções. A decisão é sempre sua.'],
+];
+---
+
+<Squeeze titulo="Análise da fatura de energia | Guia do Proprietário"
+  descricao="Peça uma análise gratuita e sem compromisso da sua fatura de eletricidade e gás."
+  imagemOg="/favicon.svg" robots="noindex,follow">
+  <div class="energy">
+    <header class="energy-brand"><a href="/">Guia do Proprietário</a></header>
+    <div class:list={['energy-grid', variant === 'a' && 'energy-split']}>
+      <section class="energy-intro">
+        <p class="energy-eyebrow">Eletricidade e gás natural</p>
+        <h1>Saiba como pode poupar energia em casa</h1>
+        <p>Peça uma análise da sua fatura e perceba se pode pagar menos pelo seu consumo. É gratuito e sem compromisso.</p>
+        {variant === 'b' && <ul class="energy-details">
+          {benefits.map(([title, detail]) => <li><strong>{title}</strong><br />{detail}</li>)}
+        </ul>}
+        {variant === 'c' && <div class="energy-details">
+          <h2>Há quanto tempo revê o seu tarifário?</h2>
+          <p>Se mudou os seus hábitos de consumo, tem dúvidas sobre a potência contratada ou já não compara tarifas há algum tempo, vale a pena analisar uma fatura recente.</p>
+        </div>}
+        {variant === 'd' && <div class="energy-details">
+          <h2>Perguntas frequentes</h2>
+          {questions.map(([question, answer]) => <details><summary>{question}</summary><p>{answer}</p></details>)}
+        </div>}
+        <a class="energy-button" href="#pedido" data-landing-test-cta>Pedir análise gratuita</a>
+      </section>
+      <section class="energy-card" id="pedido" aria-labelledby="pedido-titulo">
+        <h2 id="pedido-titulo">Peça a análise da sua fatura</h2>
+        <p>Deixe o seu contacto. Tenha uma fatura recente à mão quando lhe ligarmos.</p>
+        <form data-landing-test-form data-energy-form data-consent-version={ENERGY_ANALYSIS_CONSENT_VERSION}
+          action="/api/subscribe" method="post">
+          <label>Nome<input name="name" autocomplete="name" minlength="2" maxlength="80" required /></label>
+          <label>Telemóvel<input name="phone" type="tel" autocomplete="tel" maxlength="32" required /></label>
+          <label>Email<input name="email" type="email" autocomplete="email" maxlength="254" required /></label>
+          <label class="energy-choice"><input type="checkbox" name="request" required /> <span>{consent.c1}</span></label>
+          <label class="energy-choice"><input type="checkbox" name="marketing" /> <span>{consent.c2}</span></label>
+          <button type="submit" class="energy-button" disabled>Enviar pedido</button>
+          <p data-energy-status role="status" aria-live="polite"></p>
+          <noscript><p>Ative o JavaScript para enviar o pedido.</p></noscript>
+        </form>
+      </section>
+    </div>
+    <footer><a href="/privacidade/">Política de Privacidade</a> <a href="/termos/">Termos</a> <a href="/cookies/">Cookies</a></footer>
+  </div>
+</Squeeze>
+
+<script>
+  import '../../scripts/landings/landing-test.js';
+  const form = document.querySelector<HTMLFormElement>('[data-energy-form]');
+  const button = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+  const status = form?.querySelector<HTMLElement>('[data-energy-status]');
+  if (form && button && status) {
+    let eventId = crypto.randomUUID();
+    form.addEventListener('input', () => { if (!button.disabled) eventId = crypto.randomUUID(); });
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (button.disabled) return;
+      const fields = new FormData(form);
+      button.disabled = true;
+      status.textContent = 'A enviar o pedido…';
+      let accepted = false;
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            source: 'energia-analise-fatura',
+            consentVersion: form.dataset.consentVersion,
+            consent1: fields.has('request'),
+            consent2: fields.has('marketing'),
+            name: fields.get('name'),
+            phone: fields.get('phone'),
+            email: fields.get('email'),
+            pageUrl: window.location.href.split('#')[0],
+            eventId,
+          }),
+        });
+        const result = await response.json();
+        accepted = response.ok && result.ok === true;
+        const errors: Record<string, string> = {
+          invalid_name: 'Confirme o nome introduzido.',
+          invalid_phone: 'Introduza um número de telemóvel português.',
+          invalid_email: 'Introduza um endereço de email válido.',
+          invalid_consent: 'Confirme que quer ser contactado sobre a análise.',
+          not_configured: 'O pedido de análise está temporariamente indisponível.',
+        };
+        status.textContent = accepted
+          ? 'Pedido recebido. Entraremos em contacto consigo sobre a análise.'
+          : errors[result.error] ?? 'Não foi possível enviar o pedido. Tente novamente.';
+        if (accepted) form.reset();
+      } catch {
+        status.textContent = 'Não foi possível confirmar o envio. Tente novamente.';
+      } finally { button.disabled = accepted; }
+    });
+    button.disabled = false;
+  }
+</script>
+
+<style>
+  .energy { margin: 0 auto; max-width: 70rem; padding: 1.25rem clamp(1rem, 5vw, 4rem); color: #172f29; font: 1rem/1.55 system-ui, sans-serif; }
+  .energy-brand { margin-bottom: 2rem; }
+  .energy-brand a { color: inherit; font-size: 1.125rem; font-weight: 750; text-decoration: none; }
+  .energy-grid { display: grid; gap: 1.5rem; max-width: 47rem; margin-inline: auto; }
+  .energy-split { max-width: none; }
+  .energy-intro { padding: clamp(1.25rem, 4vw, 3rem); background: #e8f4ec; border-radius: 1.25rem; align-self: start; }
+  .energy-eyebrow { color: #2e6550; font-weight: 700; margin-top: 0; }
+  h1 { font-size: clamp(2.2rem, 6vw, 4rem); line-height: 1.06; letter-spacing: -.05em; margin: .25em 0; }
+  h2 { font-size: 1.35rem; line-height: 1.2; margin: 0; }
+  .energy-details { padding-left: 1.25rem; margin: 1.25rem 0; }
+  .energy-details li, .energy-details details { margin-bottom: .6rem; }
+  summary { cursor: pointer; font-weight: 650; }
+  .energy-card { scroll-margin-block-start: 1rem; border: 1px solid #d5e0d9; border-radius: 1.25rem; padding: clamp(1.25rem, 4vw, 2rem); }
+  form { display: grid; gap: .85rem; }
+  label { display: grid; gap: .2rem; font-weight: 600; }
+  input:not([type="checkbox"]) { font: inherit; color: inherit; border: 1px solid #81978c; border-radius: .45rem; padding: .6rem .75rem; min-width: 0; }
+  .energy-choice { display: flex; align-items: flex-start; gap: .65rem; font-size: .86rem; font-weight: 400; }
+  .energy-choice input { margin-top: .25em; }
+  .energy-button { display: inline-block; font: inherit; font-weight: 700; text-align: center; text-decoration: none; background: #185941; color: white; border: 0; padding: .7rem 1rem; border-radius: .5rem; cursor: pointer; }
+  .energy-button:disabled { opacity: .6; cursor: default; }
+  [data-energy-status]:empty { display: none; }
+  [data-energy-status] { margin: 0; }
+  footer { margin-top: 2rem; display: flex; gap: .85rem; flex-wrap: wrap; font-size: .85rem; }
+  footer a { color: inherit; }
+  @media (min-width: 48rem) { .energy-split { grid-template-columns: 1.15fr 1fr; } }
+</style>

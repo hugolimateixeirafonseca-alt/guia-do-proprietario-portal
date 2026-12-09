@@ -2,9 +2,11 @@ import {recordCleaningMeasurement} from '../lib/cleaning-measurement-diagnostics
 import {clientIpKey} from "../lib/client-ip-key.mjs";
 import { processSenderSync } from "../lib/cleaning-sender-sync.mjs";
 import { cleaningAttribution } from "../lib/cleaning-attribution.mjs";
+import { energyIntakeConfigured, landingLeadUrl, recordAcceptedLandingLead } from "../lib/landing-tests.mjs";
 import { recordConsent } from "../lib/consent-archive.mjs";
 import {
   CONSENT_TEXT,
+  ENERGY_ANALYSIS_CONSENT_VERSION,
   LIMPEZA_CONSENT_VERSION,
   ALOJAMENTO_LOCAL_CONSENT_VERSION,
   NEWSLETTER_CONSENT_VERSION,
@@ -15,6 +17,8 @@ import {
 interface Env {
   CONSENT_ARCHIVE_DB?: unknown;
   CONSENT_ARCHIVE_KEY?: string;
+  LANDING_TESTS_DB?: unknown;
+  SENDER_GROUP_ENERGY_ANALYSIS?: string;
   SENDER_API_TOKEN?: string;
   SENDER_GROUP_NEWSLETTER?: string;
   SENDER_GROUP_MARKETING?: string;
@@ -360,6 +364,72 @@ async function removeSubscriberFromGroup(env: Env, groupId: string, email: strin
   if (!response.ok) throw new SenderError(`group_remove_${response.status}`);
 }
 
+
+async function measureAcceptedLanding(request: Request, env: Env, pageUrl: unknown, email: string) {
+  if (typeof pageUrl !== "string" || !pageUrl.includes("gp_test=")) return;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      await recordAcceptedLandingLead(request, env, pageUrl, email);
+      return;
+    } catch {
+      if (attempt === 1) console.error("landing_test_accepted_lead_write_failed");
+    }
+  }
+}
+
+async function submitEnergyAnalysis(
+  { request, env }: RequestContext,
+  body: SubscribeBody,
+  contact: { email: string; firstname: string; phone: string }
+) {
+  if (request.headers.get("Origin") !== new URL(request.url).origin) return json({ error: "invalid_origin" }, 403);
+  if (!energyIntakeConfigured(env)) return json({ error: "not_configured" }, 503);
+  const energyGroup = env.SENDER_GROUP_ENERGY_ANALYSIS!;
+  const eventId = cleanText(body.eventId, 128);
+  const page = landingLeadUrl(body.pageUrl, request);
+  const pagePath = page ? new URL(page).pathname : "";
+  if (!/^\/analise-fatura-energia\/[a-d]\/$/.test(pagePath) || !/^[0-9a-f-]{36}$/.test(eventId)) {
+    return json({ error: "invalid" }, 400);
+  }
+
+  const source = "energia-analise-fatura";
+  const version = ENERGY_ANALYSIS_CONSENT_VERSION;
+  const { email, firstname, phone } = contact;
+  const marketing = body.consent2 === true;
+  let evidence;
+  try {
+    evidence = await recordConsent(env, request, {
+      email, eventId, source, version,
+      text: CONSENT_TEXT[version],
+      choices: { c1: true, c2: marketing },
+      pageUrl: new URL(pagePath, request.url).href,
+    });
+  } catch {
+    return json({ error: "consent_archive_unavailable" }, 503);
+  }
+
+  const groupIds = [...new Set([energyGroup, ...(marketing
+    ? [env.SENDER_GROUP_MARKETING || DEFAULT_GROUPS.marketing] : [])])];
+  try {
+    const subscriber = await createOrUpdateSubscriber(env, email, {
+      "{$LEAD_SOURCE}": source,
+      "{$ORIGEM}": page,
+      "{$CONSENT_DATA}": evidence.received_at,
+      "{$CONSENT_VERSAO}": version,
+      "{$EVENT_ID}": eventId,
+      ...(marketing ? { "{$CONSENT_MARKETING}": "true" } : {}),
+    }, groupIds, false, phone, firstname);
+    if (!subscriber.created) {
+      for (const groupId of groupIds) await addSubscriberToGroup(env, groupId, email, false);
+    }
+  } catch {
+    return json({ error: "provider_error" }, 502);
+  }
+
+  await measureAcceptedLanding(request, env, body.pageUrl, email);
+  return json({ ok: true }, 200);
+}
+
 export const onRequestPost = async ({ request, env, waitUntil }: RequestContext) => {
   let body: SubscribeBody;
   try {
@@ -402,6 +472,15 @@ export const onRequestPost = async ({ request, env, waitUntil }: RequestContext)
   const postalCode = normalizePostalCode(body.postalCode);
   const firstname = cleanText(body.name, 80).replace(/\s+/g, " ");
   const nameOk = firstname.length >= 2 && /^[\p{L}\p{M}]+(?:[ '\u2019-][\p{L}\p{M}]+)*$/u.test(firstname);
+  if (body.source === "energia-analise-fatura") {
+    if (!emailOk) return json({ error: "invalid_email" }, 400);
+    if (!nameOk) return json({ error: "invalid_name" }, 400);
+    if (!phoneOk) return json({ error: "invalid_phone" }, 400);
+    if (body.consent1 !== true || consentVersion !== ENERGY_ANALYSIS_CONSENT_VERSION) {
+      return json({ error: "invalid_consent" }, 400);
+    }
+    return submitEnergyAnalysis({ request, env }, body, { email, firstname, phone: "+351" + localPhoneDigits });
+  }
   const saleTimelineCode = cleanText(body.saleTimeline, 32) as keyof typeof SALE_TIMELINES;
   const saleTimeline = SALE_TIMELINES[saleTimelineCode] || "";
   const partnerConsent = isDirectValueLead || isCleaningLead ? body.consent1 === true : !isNewsletter && body.consent2 === true;
@@ -522,6 +601,7 @@ export const onRequestPost = async ({ request, env, waitUntil }: RequestContext)
     // The lead transaction queued Sender sync durably. Provider failures cannot lose it.
     const delivery = processSenderSync(env).catch(() => ({state:"pending"}));
     if (waitUntil) waitUntil(delivery); else await delivery;
+    await measureAcceptedLanding(request, env, body.pageUrl, email);
     return json({ok:true,dashboardStored:true,senderSyncQueued:true,locality:resolvedPostalLookup?.locality},200);
   }
 
@@ -579,6 +659,7 @@ export const onRequestPost = async ({ request, env, waitUntil }: RequestContext)
     );
 
     if (subscriberResult.created) {
+      await measureAcceptedLanding(request, env, body.pageUrl, email);
       return json({
         ok: true,
         ...(isQualifiedLead ? { locality: resolvedPostalLookup?.locality, locationStored: subscriberResult.locationStored } : {}),
@@ -608,6 +689,7 @@ export const onRequestPost = async ({ request, env, waitUntil }: RequestContext)
       await addSubscriberToGroup(env, groups.guiaVenderCasa, email, true);
     }
 
+    await measureAcceptedLanding(request, env, body.pageUrl, email);
     return json({
       ok: true,
       ...(isQualifiedLead ? { locality: resolvedPostalLookup?.locality, locationStored: subscriberResult.locationStored } : {}),

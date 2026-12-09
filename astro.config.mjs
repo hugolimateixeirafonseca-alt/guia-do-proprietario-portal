@@ -7,7 +7,7 @@ export default defineConfig({
   output: "static",
   trailingSlash: "always",
   integrations: [mdx(), sitemap({
-    filter: (page) => ![
+    filter: (page) => !new URL(page).pathname.startsWith("/analise-fatura-energia/") && ![
       "https://guiadoproprietario.pt/quanto-me-sobra-se-vender/",
       "https://guiadoproprietario.pt/servicos-limpeza/",
       "https://guiadoproprietario.pt/seguro-vida-credito-habitacao/",

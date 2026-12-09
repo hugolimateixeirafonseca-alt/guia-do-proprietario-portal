@@ -9,6 +9,11 @@
   },
   "d1_databases": [
     {
+      "binding": "LANDING_TESTS_DB",
+      "database_name": "guia-proprietario-tracker",
+      "database_id": "bb626f39-ecc1-4ce0-892d-5fbbf41b812d"
+    },
+    {
       "binding": "PDF_CASA_BANHO_DB",
       "database_name": "guia-proprietario-pdf-casa-banho",
       "database_id": "0035dea4-9613-4933-b7b4-9f926bf452fe",

@@ -6,6 +6,8 @@ on:
       - main
     paths:
       - 'functions/**'
+      - 'tests/landing-tests.test.mjs'
+      - 'src/pages/analise-fatura-energia/**'
       - 'src/lib/social-card-*.mjs'
       - 'src/lib/social-post-*.mjs'
       - 'automation/social-card-renderer/**'
@@ -17,6 +19,8 @@ on:
   pull_request:
     paths:
       - 'functions/**'
+      - 'tests/landing-tests.test.mjs'
+      - 'src/pages/analise-fatura-energia/**'
       - 'src/lib/social-card-*.mjs'
       - 'src/lib/social-post-*.mjs'
       - 'automation/social-card-renderer/**'
@@ -45,5 +49,7 @@ jobs:
         run: npm ci
       - name: Test social card renderer
         run: npm run test:renderer
+      - name: Test landing assignments
+        run: node --test tests/landing-tests.test.mjs
       - name: Build Pages Functions
         run: npm run build:functions
