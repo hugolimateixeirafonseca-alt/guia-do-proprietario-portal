@@ -9,7 +9,13 @@ export const KIT_JANELAS_CONSENT_VERSION = "kit-janelas-2026-09-b";
 
 export const PDF_CASA_BANHO_CONSENT_VERSION = "pdf-casa-banho-2026-09-a";
 
+export const ENERGY_ANALYSIS_CONSENT_VERSION = "energia-analise-2026-12-a";
+
 export const CONSENT_TEXT = {
+  [ENERGY_ANALYSIS_CONSENT_VERSION]: {
+    c1: "Peço que o Guia do Proprietário me contacte sobre a análise da minha fatura de eletricidade e gás.",
+    c2: "Quero receber novidades e comunicações comerciais por email do Guia do Proprietário. Posso cancelar a qualquer momento."
+  },
   "pdf-casa-banho-2026-09-a": {
     c1: "Autorizo o Guia do Proprietário a utilizar o meu email para me enviar o PDF «Vai trocar a banheira por uma base de duche?» que estou a pedir, bem como enviar comunicações relevantes sobre o Guia do Proprietário",
     c2: "Quero receber por email conteúdos, novidades e comunicações comerciais do Guia do Proprietário, incluindo ofertas e conteúdos patrocinados de parceiros selecionados. As comunicações são enviadas pelo Guia do Proprietário e o meu email não é cedido aos anunciantes. Posso cancelar a subscrição a qualquer momento."
