@@ -1,11 +1,11 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-09T08:03:29.475Z",
+  "generatedAt": "2026-12-09T08:06:25.554Z",
   "description": "Estado editorial público do Guia do Proprietário. Exclui as páginas programáticas de IMI e preços por concelho.",
   "summary": {
     "planned": 88,
     "written": 187,
-    "published": 166,
+    "published": 167,
     "newsOnline": 21
   },
   "articles": [
@@ -1536,14 +1536,14 @@
       "priority": null,
       "channel": null,
       "level": "detalhado",
-      "status": "written",
+      "status": "published",
       "planned": false,
       "written": true,
-      "published": false,
+      "published": true,
       "file": "entrega-chaves-escritura-venda.mdx",
       "arrivedAt": "2026-11-28T14:45:10Z",
-      "publishedAt": null,
-      "url": null
+      "publishedAt": "2026-12-09T08:01:23Z",
+      "url": "https://guiadoproprietario.pt/vender/entrega-chaves-escritura-venda/"
     },
     {
       "id": "EXTRA-046",
