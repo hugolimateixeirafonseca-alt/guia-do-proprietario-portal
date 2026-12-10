@@ -1,0 +1,92 @@
+---
+import Squeeze from "../../layouts/Squeeze.astro";
+import CleaningBrand from "./CleaningBrand.astro";
+import Icon from "./CleaningIcon.astro";
+import CleaningQuoteForm from "./CleaningQuoteForm.astro";
+import "../../styles/limpezas.css";
+import "../../styles/cleaning-variants.css";
+interface Props { variant: "platform" | "time"; }
+const { variant } = Astro.props;
+const warm = variant === "time";
+const hero = warm ? "/imagens/landings/limpezas/tempo-para-si.webp" : "/imagens/landings/limpezas/plataforma-profissional.webp";
+const services = [
+ { value: "regular", name: "Limpeza regular", short: "Manter a casa limpa", detail: "Semanal, quinzenal ou mensal.", icon: "house", image: "service-regular.jpg" },
+ { value: "profunda", name: "Limpeza profunda", short: "Uma limpeza a fundo", detail: "Mais detalhe para o seu espaço.", icon: "sparkle", image: "service-deep.jpg" },
+ { value: "pos_obra", name: "Limpeza pós-obra", short: "Depois das obras", detail: "Depois de obras ou remodelações.", icon: "tools", image: "service-postwork.jpg" },
+ { value: "mudanca", name: "Limpeza de mudança", short: "Entrada ou saída de casa", detail: "Prepare a próxima etapa.", icon: "box", image: "hero-home-clean.jpg" },
+ { value: "empresarial", name: "Escritórios e lojas", short: "Escritório ou loja", detail: "Para o seu espaço de trabalho.", icon: "work", image: "service-office.jpg" },
+ { value: "outra", name: "Outra limpeza", short: "Outro tipo de limpeza", detail: "Explique-nos o que precisa.", icon: "note", image: "cleaning-kit-clean.jpg" },
+];
+const steps = warm ? [
+ {icon:"note",title:"Explique uma vez",text:"Indique o serviço, a zona e as suas preferências."},
+ {icon:"mail",title:"Receba propostas",text:"O pedido é encaminhado para parceiros adequados."},
+ {icon:"check",title:"Escolha com calma",text:"Combine as condições diretamente com o profissional."},
+] : [
+ {icon:"note",title:"Conte-nos o que precisa",text:"Indique o tipo de limpeza, o espaço e a sua localização."},
+ {icon:"pin",title:"Encaminhamos o seu pedido",text:"De acordo com a zona, o serviço e as suas preferências."},
+ {icon:"mail",title:"Receba propostas e decida",text:"Esclareça as suas dúvidas e escolha com quem quer avançar."},
+];
+---
+<Squeeze titulo={warm ? "Limpeza da casa, mais tempo para si | Guia do Proprietário" : "Guia do Proprietário Limpeza | Casas e empresas"} descricao="Peça propostas de parceiros de limpeza da sua zona. Pedido gratuito, sem compromisso e para serviços regulares ou pontuais." imagemOg={hero} robots="noindex,follow" favicon="/imagens/marca/limpeza-simbolo.svg">
+  <div class:list={["cleaning-landing", warm ? "cl-time" : "cl-platform"]} id="top" data-cleaning-variant={variant}>
+    <a class="cl-skip" href="#pedido">Ir para o pedido de limpeza</a>
+    <header class="cl-header"><div class="cl-wrap cl-nav">
+      <CleaningBrand />
+      <nav aria-label="Navegação principal">
+        {!warm && <a href="#servicos">Serviços</a>}
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#perguntas">Perguntas frequentes</a>
+      </nav>
+      <a class="cl-professional" href="https://parceiros.guiadoproprietario.pt/aderir">É profissional?</a>
+      {!warm && <a class="cl-button cl-nav-cta" href="#pedido" data-landing-test-cta>Pedir propostas</a>}
+    </div></header>
+
+    <section class="cl-hero" aria-labelledby="cl-title">
+      <div class="cl-wrap cl-hero-grid">
+        <div class="cl-hero-copy">
+          <p class="cl-eyebrow">{warm ? "Menos tarefas. Mais tempo para si." : "Casas e empresas"}</p>
+          <h1 id="cl-title">{warm ? <>A casa tratada.<br/>O fim de semana<br/>é seu.</> : <>A limpeza que precisa.<br/>Os profissionais da sua zona.</>}</h1>
+          <p class="cl-intro">{warm ? "Peça propostas de limpeza para a sua casa. Os profissionais da sua zona tratam consigo dos detalhes." : "Descreva o serviço e receba propostas de parceiros de limpeza. Escolha com quem quer avançar."}</p>
+          <div class="cl-reassurance"><span><Icon name="check" size={19}/> Pedido gratuito</span><span><Icon name="check" size={19}/> Sem compromisso</span></div>
+        </div>
+        <div class="cl-hero-image"><img src={hero} alt={warm ? "Uma casa cuidada, com tempo para descansar e ler" : "Profissional a limpar uma mesa numa sala luminosa"} width="1440" height="1080" loading="eager" fetchpriority="high" decoding="async"/></div>
+      </div>
+      <div class="cl-wrap cl-starter-wrap">
+        <form class="cl-starter" data-cleaning-starter data-landing-test-form>
+          {warm && <p class="cl-eyebrow">Comece pelo que precisa</p>}
+          <h2>{warm ? "Que limpeza lhe dava mais jeito?" : "Vamos encontrar propostas para si"}</h2>
+          {warm ? <fieldset class="cl-service-choices"><legend class="sr-only">Que limpeza procura?</legend>{services.map(service => <label class="cl-choice"><input type="radio" name="starter_service" value={service.value} required/><Icon name={service.icon} size={31}/><span>{service.short}</span><span class="cl-selected" aria-hidden="true">✓</span></label>)}</fieldset> : <div class="cl-starter-service"><label for="starter-service">Que limpeza procura?</label><select id="starter-service" name="starter_service" required><option value="">Escolha o tipo de limpeza</option>{services.map(service => <option value={service.value}>{service.name}</option>)}</select></div>}
+          <div class="cl-starter-location"><label for="starter-postal">{warm ? "Onde precisa?" : "Código postal"}</label><input id="starter-postal" name="starter_postal" type="text" inputmode="numeric" autocomplete="postal-code" placeholder="1234-567" pattern="[0-9]{4}-[0-9]{3}" maxlength="8" required aria-describedby="starter-error"/></div>
+          <button type="submit" class="cl-button cl-starter-submit" data-landing-test-cta>{warm ? "Continuar o meu pedido" : "Pedir propostas de limpeza"}<Icon name="arrow"/></button>
+          <p id="starter-error" class="cl-starter-error" role="alert"></p>
+          <p class="cl-starter-note">{warm && <>Depois, indique o espaço e a sua preferência de horário.<br/></>}Até 2 parceiros podem contactar consigo.</p>
+        </form>
+      </div>
+    </section>
+
+    {!warm && <div class="cl-benefits cl-wrap"><span><Icon name="house"/>Para casas e empresas</span><span><Icon name="calendar"/>Regular ou pontual</span><span><Icon name="check"/>Decide depois de receber propostas</span></div>}
+    <div class="cl-wrap cl-request-area"><CleaningQuoteForm initiallyHidden title="O seu pedido de limpeza"/><noscript><p>Ative o JavaScript para preencher e enviar o pedido de limpeza.</p></noscript></div>
+
+    {!warm && <section class="cl-section cl-wrap" id="servicos"><p class="cl-eyebrow">Escolha o serviço</p><h2>Uma solução para cada espaço.</h2><div class="cl-services-grid">{services.filter(service => service.value !== "mudanca" && service.value !== "outra").map(service => <article><img src={"/imagens/landings/limpezas/" + service.image} alt={service.name} width="440" height="340" loading="lazy" decoding="async"/><div><h3>{service.name}</h3><p>{service.detail}</p><a href="#pedido" data-cleaning-service={service.value} data-landing-test-cta>Pedir propostas <Icon name="arrow" size={18}/></a></div></article>)}</div></section>}
+
+    <section class:list={["cl-section cl-how", {"cl-how-warm":warm}]} id="como-funciona"><div class="cl-wrap">
+      <h2>{warm ? <>Uma tarefa a menos.<br/>Espaço para o que importa.</> : "Da necessidade à proposta, sem complicar."}</h2>
+      <div class="cl-how-layout">{warm && <img class="cl-how-photo" src="/imagens/landings/limpezas/tempo-para-si.webp" alt="Uma sala acolhedora para aproveitar o tempo em casa" width="720" height="540" loading="lazy" decoding="async"/>}
+        <ol class="cl-steps">{steps.map((step,index) => <li><div class="cl-step-icon">{!warm && <span>{index+1}.</span>}<Icon name={step.icon} size={32}/></div><div><h3>{step.title}</h3><p>{step.text}</p></div></li>)}</ol>
+      </div><p class="cl-process-note">A disponibilidade, o preço e as condições do serviço são acordados diretamente com o profissional.</p>
+    </div></section>
+
+    <section class="cl-section cl-faq cl-wrap" id="perguntas"><h2>Antes de começar</h2>
+      <details><summary>O pedido tem algum custo?</summary><p>Enviar o pedido é gratuito. O serviço de limpeza é pago ao profissional, nas condições que acordarem.</p></details>
+      <details><summary>Tenho de contratar?</summary><p>Não. Receba as propostas, esclareça as suas dúvidas e só avance se fizer sentido para si.</p></details>
+      <details><summary>Quem vai contactar-me?</summary><p>Até 2 parceiros adequados à sua localização, ao serviço e à disponibilidade indicada podem receber o pedido e contactar consigo.</p></details>
+      <details><summary>Posso pedir uma limpeza para uma empresa?</summary><p>Sim. Selecione Escritórios e lojas e indique o espaço, a dimensão e as suas preferências.</p></details>
+    </section>
+    <section class="cl-closing"><div class="cl-wrap"><h2>{warm ? <>O primeiro passo é seu.<br/>A próxima limpeza pode ser deles.</> : <>Vamos tratar da sua<br/>próxima limpeza?</>}</h2><a href="#pedido" class="cl-button" data-landing-test-cta>{warm ? "Pedir propostas para a minha casa" : "Começar pedido"}<Icon name="arrow"/></a></div></section>
+    <footer class="cl-footer cl-wrap"><CleaningBrand/><nav aria-label="Ligações legais"><a href="/privacidade/">Privacidade</a><a href="/termos/">Termos</a><a href="/parceiros/">Parceiros</a><button type="button" data-cookie-settings>Preferências de cookies</button></nav><small>© {new Date().getFullYear()} Guia do Proprietário</small></footer>
+  </div>
+  <script>
+    import "../../scripts/landings/limpezas.js";
+    import "../../scripts/landings/landing-test.js";
+  </script>
+</Squeeze>

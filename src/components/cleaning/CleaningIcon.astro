@@ -1,0 +1,18 @@
+---
+interface Props { name?: string; size?: number; }
+const { name = "sparkle", size = 24 } = Astro.props;
+const paths: Record<string, string> = {
+ house: "M3 10 12 3l9 7v11h-7v-7h-4v7H3Z",
+ sparkle: "m12 2 2.7 7.3L22 12l-7.3 2.7L12 22l-2.7-7.3L2 12l7.3-2.7Z",
+ work: "M3 21V5h13v16M7 9h1m3 0h1M7 13h1m3 0h1M7 17h1m3 0h1m5-7h5v11H1",
+ box: "m3 7 9-4 9 4-9 5Zm0 0v11l9 4 9-4V7M12 12v10",
+ tools: "m4 20 9-9m-6 2 4 4M13 3l8 8-4 4-8-8Zm-8 9L2 9l4-4 3 3",
+ arrow: "M4 12h16m-6-6 6 6-6 6",
+ pin: "M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z",
+ check: "m5 12 5 5L20 7",
+ note: "M13 3H4v18h16v-9M9 13l9-10 3 3-10 9H8Z",
+ mail: "M3 5h18v14H3Zm0 1 9 7 9-7",
+ calendar: "M3 5h18v16H3ZM7 2v6m10-6v6M3 11h18",
+};
+---
+<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={paths[name] || paths.sparkle} /></svg>

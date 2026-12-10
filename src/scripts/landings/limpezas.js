@@ -50,7 +50,7 @@ import {cleaningPixelState, trackCleaningLead} from '../../lib/cleaning-measurem
     step.querySelectorAll("[aria-invalid='true']").forEach((field) => field.setAttribute("aria-invalid", "false"));
   };
 
-  const showStep = (number) => {
+  const showStep = (number, scroll = true) => {
     currentStep = Math.max(1, Math.min(6, number));
     steps.forEach((step) => step.classList.toggle("is-active", Number(step.dataset.step) === currentStep));
     dots.forEach((dot, index) => {
@@ -61,7 +61,7 @@ import {cleaningPixelState, trackCleaningLead} from '../../lib/cleaning-measurem
     if (currentStep >= 5) updateSummary();
     if (currentStep !== 6) resetConfirmation();
     if (currentStep === 6) document.getElementById("confirmationTitle")?.focus({preventScroll:true});
-    document.getElementById("pedido")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (scroll) document.getElementById("pedido")?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   const validateStep = (number) => {
@@ -265,5 +265,42 @@ import {cleaningPixelState, trackCleaningLead} from '../../lib/cleaning-measurem
     showStep(5);
   });
 
-  showStep(1);
+  const panel = document.getElementById("pedido");
+  const reveal = (service = "", postal = "") => {
+    panel.hidden = false;
+    if (service) {
+      form.querySelectorAll('[name="service_type"]').forEach(input => { input.checked = input.value === service; });
+      form.querySelector('[name="service_type"]')?.dispatchEvent(new Event('change', {bubbles:true}));
+    }
+    if (postal) form.elements.postal_code.value = postal;
+    // Keep an existing request intact when a general CTA is used to return to it.
+    showStep(service ? 2 : currentStep);
+    if (service) form.querySelector('[data-step="2"] input')?.focus({preventScroll:true});
+  };
+  document.querySelectorAll('a[href="#pedido"]').forEach(link => link.addEventListener('click', event => {
+    event.preventDefault();
+    reveal(link.dataset.cleaningService || "");
+    if (!link.dataset.cleaningService) document.getElementById("form-title")?.focus({preventScroll:true});
+  }));
+  const starter = document.querySelector('[data-cleaning-starter]');
+  if (starter) {
+    const postal = starter.elements.starter_postal;
+    postal.addEventListener('input', () => {
+      const digits = postal.value.replace(/\D/g, '').slice(0, 7);
+      postal.value = digits.length > 4 ? digits.slice(0, 4) + '-' + digits.slice(4) : digits;
+      postal.setCustomValidity('');
+      document.getElementById('starter-error').textContent = '';
+    });
+    starter.addEventListener('submit', event => {
+      event.preventDefault();
+      const service = new FormData(starter).get('starter_service');
+      if (!service || !/^\d{4}-\d{3}$/.test(postal.value)) {
+        document.getElementById('starter-error').textContent = 'Escolha o tipo de limpeza e indique um código postal no formato 1234-567.';
+        return;
+      }
+      reveal(String(service), postal.value);
+    });
+  }
+  document.getElementById('form-title')?.setAttribute('tabindex','-1');
+  showStep(1, false);
 })();

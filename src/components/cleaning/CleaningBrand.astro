@@ -1,0 +1,8 @@
+---
+interface Props { light?: boolean; }
+const { light = false } = Astro.props;
+---
+<a class:list={["cl-brand", { "cl-brand-light": light }]} href="#top" aria-label="Guia do Proprietário Limpeza, início">
+  <svg width="46" height="50" viewBox="0 0 46 50" fill="none" aria-hidden="true"><path d="M4 45V16L22 4l16 11v30H4Z" stroke="currentColor" stroke-width="2.7"/><path d="m22 27 12-6v22H22Z" fill="currentColor"/><path d="m37 1 2.2 5.8L45 9l-5.8 2.2L37 17l-2.2-5.8L29 9l5.8-2.2Z" fill="var(--cl-accent)"/></svg>
+  <span><strong>Guia do<br/>Proprietário</strong><small>LIMPEZA</small></span>
+</a>

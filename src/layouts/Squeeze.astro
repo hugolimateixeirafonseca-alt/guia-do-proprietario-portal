@@ -7,9 +7,10 @@ interface Props {
   descricao: string;
   imagemOg: string;
   robots?: string;
+  favicon?: string;
 }
 
-const { titulo, descricao, imagemOg, robots = "index,follow" } = Astro.props;
+const { titulo, descricao, imagemOg, robots = "index,follow", favicon = "/favicon.svg" } = Astro.props;
 const canonical = new URL(Astro.url.pathname, site.dominio).toString();
 const imagemOgAbsoluta = new URL(imagemOg, site.dominio).toString();
 ---
@@ -21,7 +22,7 @@ const imagemOgAbsoluta = new URL(imagemOg, site.dominio).toString();
     <meta name="description" content={descricao} />
     <meta name="robots" content={robots} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href={favicon} type="image/svg+xml" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={titulo} />
     <meta property="og:description" content={descricao} />

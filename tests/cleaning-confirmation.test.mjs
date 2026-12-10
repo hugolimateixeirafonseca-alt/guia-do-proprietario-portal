@@ -8,7 +8,7 @@ function fixture(){
  const node={querySelector:()=>({}),classList:{add(){},remove(){},toggle(){}}};const handlers={};const sent=[];
  const elements={consent_partner_sharing:{checked:true},consent_marketing:{checked:false}};
  const nodes={confirmationTitle:{focus(){}},pedido:{scrollIntoView(){}}};
- const ctx={cleaningPixelState,trackCleaningLead,currentStep:5,confirmation:{checked:false,focus(){}},confirmButton:{disabled:true},
+ const ctx={URLSearchParams,cleaningPixelState,trackCleaningLead,currentStep:5,confirmation:{checked:false,focus(){}},confirmButton:{disabled:true},
  steps:[1,2,3,4,5,6].map(step=>({...node,dataset:{step}})),dots:[],stepLabel:{},updateSummary(){},document:{getElementById:id=>nodes[id]},
  form:{...node,elements,dataset:{consentVersion:'v1'},addEventListener:(name,fn)=>handlers[name]=fn},window:{document:{cookie:''},location:{href:'https://test/'}},
  eventId:()=>crypto.randomUUID(),getValue:()=> 'value',getValues:k=>k==='service_type'?['regular']:[],validateStep:()=>true,
@@ -64,7 +64,7 @@ test('combined services are shown together and submitted once after confirmation
  const labels=full.slice(full.indexOf('  const labels'),full.indexOf('  const getValue'));
  const update=full.slice(full.indexOf('  const updateSummary'),full.indexOf('  const eventId'));
  vm.runInNewContext(labels+update+'updateSummary();',ctx);assert.match(result.textContent,/Limpeza regular \+ Limpeza profunda/);
- const html=readFileSync(new URL('../src/pages/servicos-limpeza/index.astro',import.meta.url),'utf8');
+ const html=readFileSync(new URL('../src/components/cleaning/CleaningQuoteForm.astro',import.meta.url),'utf8');
  const choices=[...html.matchAll(/<input[^>]*name="service_type"[^>]*>/g)].map(m=>m[0]);assert.equal(choices.length,6);assert.ok(choices.every(c=>c.includes('type="checkbox"')&&!c.includes('required')));
 });
 
@@ -78,7 +78,7 @@ test('final review displays the entered phone and refreshes it after a correctio
  assert.equal(nodes.confirmationPhoneNumber.textContent,'+351 912 345 678');
  assert.match(ctx.confirmation.nextElementSibling.textContent,/número de telemóvel\/WhatsApp está correto/);
  values.phone='919000111';vm.runInContext('updateSummary();',ctx);assert.equal(nodes.confirmationPhoneNumber.textContent,'+351 919 000 111');
- const html=readFileSync(new URL('../src/pages/servicos-limpeza/index.astro',import.meta.url),'utf8');assert.match(html,/id="editPhoneNumber"[^>]*type="button"/);
+ const html=readFileSync(new URL('../src/components/cleaning/CleaningQuoteForm.astro',import.meta.url),'utf8');assert.match(html,/id="editPhoneNumber"[^>]*type="button"/);
 });
 
 test('correct-number shortcut goes straight to contact fields and clears confirmation',()=>{

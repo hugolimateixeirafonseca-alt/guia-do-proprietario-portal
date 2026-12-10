@@ -1,6 +1,7 @@
 import {recordCleaningMeasurement} from '../lib/cleaning-measurement-diagnostics.mjs';
 import {clientIpKey} from "../lib/client-ip-key.mjs";
 import { processSenderSync } from "../lib/cleaning-sender-sync.mjs";
+import { cleaningLandingOrigin } from "../lib/cleaning-landing-origin.mjs";
 import { cleaningAttribution } from "../lib/cleaning-attribution.mjs";
 import { energyIntakeConfigured, landingLeadUrl, recordAcceptedLandingLead } from "../lib/landing-tests.mjs";
 import { recordConsent } from "../lib/consent-archive.mjs";
@@ -236,7 +237,7 @@ async function sendCleaningLead(
         al_turnaround: cleanText(body.alTurnaround, 32),
         al_access: cleanText(body.alAccess, 32),
         ...cleaningAttribution(body.pageUrl),
-        origem: directed ? "landing-limpeza-premium" : body.source === "guia_limpeza_regular_lisboa" ? "landing-limpeza-premium-normal" : cleanText(body.source, 64) === "guia_limpeza_alojamento_local" ? "landing-alojamento-local" : "landing-servicos-limpeza"
+        origem: directed ? "landing-limpeza-premium" : body.source === "guia_limpeza_regular_lisboa" ? "landing-limpeza-premium-normal" : cleanText(body.source, 64) === "guia_limpeza_alojamento_local" ? "landing-alojamento-local" : cleaningLandingOrigin(body.pageUrl)
       })
     });
     if (!response.ok) return { ok: false, status: response.status, code: `dashboard_${response.status}`, municipality: "" };
@@ -700,4 +701,3 @@ export const onRequestPost = async ({ request, env, waitUntil }: RequestContext)
     return json({ error: "provider_error", code }, 502);
   }
 };
-

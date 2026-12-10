@@ -853,3 +853,54 @@ test('successful cleaning lead records measurement choice separately from newsle
 test('retired premium submissions return the normal-form destination without integrations',async()=>{
  const result=await onRequestPost({request:new Request('https://test/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({source:'guia_limpeza_premium',email:'test@example.invalid'})}),env,waitUntil:()=>{throw Error('No job expected');}});assert.equal(result.status,410);assert.equal((await result.json()).redirect,'/servicos-limpeza/#pedido');assert.equal(calls.length,0);
 });
+
+
+for (const [code, path, expectedOrigin] of [
+ ['A','/servicos-limpeza/','landing-servicos-limpeza'],
+ ['B','/servicos-limpeza/plataforma/','landing-limpeza-plataforma'],
+ ['C','/servicos-limpeza/mais-tempo/','landing-limpeza-mais-tempo'],
+]) test('cleaning variant '+code+': accepted requests use the durable Sender queue and deduplicated test conversion', async()=>{
+ const {redirectToVariant}=await import('../functions/lib/landing-tests.mjs');
+ archiveSql.exec(`CREATE TABLE landing_tests (slug TEXT PRIMARY KEY,revision INTEGER,active INTEGER,variants TEXT);
+ CREATE TABLE landing_test_runs (slug TEXT,revision INTEGER,active INTEGER,variants TEXT);
+ CREATE TABLE landing_test_visits (id TEXT PRIMARY KEY,slug TEXT,revision INTEGER,variant TEXT,assigned_at INTEGER,cta INTEGER,started INTEGER);
+ CREATE TABLE landing_test_leads (slug TEXT,lead_key TEXT,visit_id TEXT,PRIMARY KEY(slug,lead_key));`);
+ const variants=JSON.stringify([{code,path,weight:100,paused:false}]);
+ archiveSql.prepare('INSERT INTO landing_tests VALUES (?,1,1,?)').run('limpeza',variants);
+ archiveSql.prepare('INSERT INTO landing_test_runs VALUES (?,1,1,?)').run('limpeza',variants);
+ const database={prepare(sql){const statement=archiveSql.prepare(sql);const bind=(...args)=>({first:async()=>statement.get(...args)||null,run:async()=>{statement.run(...args);return {success:true}}});return {...bind(),bind};},async batch(statements){for(const statement of statements)await statement.run();}};
+ const testEnv={...env,LANDING_TESTS_DB:database};
+ const response=await redirectToVariant({request:new Request('https://guiadoproprietario.pt/go/limpeza?utm_campaign=teste&utm_content=criativo&fbclid=click-test'),env:testEnv,params:{slug:'limpeza'}});
+ const pageUrl=response.headers.get('Location');
+ assert.equal(response.status,302);assert.equal(new URL(pageUrl).pathname,path);
+ assert.equal(new URL(pageUrl).searchParams.get('utm_campaign'),'teste');
+ let accepted=0;
+ globalThis.fetch=async(url,init={})=>{
+  calls.push({url:String(url),init});
+  if(String(url).startsWith('https://json.geoapi.pt/'))return Response.json({Localidade:'Lisboa',Concelho:'Lisboa'});
+  if(String(url)===env.CLEANING_DASHBOARD_API_URL){accepted++;return Response.json({ok:true,lead_id:'local-test'}, {status:201});}
+  // Provider/worker failure after durable storage must not lose the accepted request.
+  if(String(url).endsWith('/api/sender-sync'))throw Error('Temporary worker failure');
+  return Response.json({ok:true});
+ };
+ const request=()=>{
+  const result=requestFor({...cleaningBody,pageUrl,consent2:false,contactPreferences:['whatsapp']});
+  result.headers.set('Origin','https://guiadoproprietario.pt');
+  result.headers.set('Cookie','gp_cookie_preferences='+encodeURIComponent(JSON.stringify({version:'2026-09-01-1',measurement:true,savedAt:new Date().toISOString()})));
+  return result;
+ };
+ for(let i=0;i<2;i++){
+  const result=await onRequestPost({request:request(),env:testEnv});assert.equal(result.status,200);assert.equal((await result.json()).senderSyncQueued,true);
+ }
+ assert.equal(accepted,2);
+ const payload=JSON.parse(calls.find(c=>c.url===env.CLEANING_DASHBOARD_API_URL).init.body);
+ assert.equal(payload.origem,expectedOrigin);assert.equal(payload.utm_campaign,'teste');assert.equal(payload.utm_content,'criativo');
+ assert.equal(payload.request_confirmed,true);assert.equal(payload.consent_partner_sharing,true);assert.equal(payload.consent_marketing,false);
+ assert.equal(calls.some(c=>c.url.startsWith('https://api.sender.net')),false);
+ assert.equal(archiveSql.prepare('SELECT count(*) n FROM landing_test_leads').get().n,1);
+ assert.equal(archiveSql.prepare('SELECT variant FROM landing_test_visits').get().variant,code);
+ // Backend refusal must never count a conversion.
+ globalThis.fetch=async(url)=>String(url).startsWith('https://json.geoapi.pt/')?Response.json({Localidade:'Lisboa',Concelho:'Lisboa'}):Response.json({error:'rejected'},{status:503});
+ assert.equal((await onRequestPost({request:request(),env:testEnv})).status,503);
+ assert.equal(archiveSql.prepare('SELECT count(*) n FROM landing_test_leads').get().n,1);
+});

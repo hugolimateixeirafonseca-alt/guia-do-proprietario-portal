@@ -1,0 +1,14 @@
+{
+  "generator": "Geração de imagens integrada",
+  "illustrative": true,
+  "assets": [
+    {
+      "file": "plataforma-profissional.webp",
+      "prompt": "Landscape editorial photography, premium realistic service website hero image, aspect ratio 4:3. A real adult female professional cleaner aged 35 to 45 in plain unbranded sage green work clothes, wearing light green cleaning gloves, carefully wiping an oak dining table with a neatly folded microfibre cloth in an airy contemporary Portuguese apartment. Professional is on the right half of composition, face clearly seen in a natural candid smile while looking at the table, believable anatomy, warm natural side daylight, cream linen sofa, tall windows, plants. Left half lightly blurred calm interior for flexible crop. Mid shot, no exaggerated pose, commercially polished but authentic, no logos, text, watermarks or uniform insignia. Photo is an illustrative scene, not a testimonial or actual company employee."
+    },
+    {
+      "file": "tempo-para-si.webp",
+      "prompt": "Landscape editorial photograph for a premium home cleaning landing page, aspect ratio 4:3. A bright cosy Lisbon apartment living room with cream linen sofa and oak coffee table, soft terracotta details, large open French windows looking towards quiet Portuguese terracotta rooftops. An adult woman in casual neutral clothes sits in a comfortable armchair on the right, enjoying reading a book, relaxed after the housework, natural afternoon sunlight. Beautiful realistic lived-in interior, not a luxury mansion, immaculate but plausible, indoor plants and warm materials, editorial quality, excellent composition with room for flexible crop, no logos, text or watermarks, no excessive styling."
+    }
+  ]
+}

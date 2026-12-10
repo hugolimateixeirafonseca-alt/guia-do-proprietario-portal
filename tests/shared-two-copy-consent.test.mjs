@@ -9,7 +9,7 @@ test('current cleaning consent limits recipients to two while preserving archive
  for(const version of ['limpeza-2026-09-c','alojamento-local-2026-09-b'])assert.match(CONSENT_TEXT[version].c1,/até 3 parceiros/);
 });
 test('current cleaning landings, terms, privacy and partner page do not advertise three recipients',()=>{
- for(const file of ['src/pages/servicos-limpeza/index.astro','src/pages/servicos-limpeza/alojamento-local.astro','src/pages/parceiros.astro','src/pages/termos.astro','src/pages/privacidade.astro']){
+ for(const file of ['src/pages/servicos-limpeza/index.astro','src/components/cleaning/CleaningQuoteForm.astro','src/components/cleaning/CleaningLanding.astro','src/pages/servicos-limpeza/alojamento-local.astro','src/pages/parceiros.astro','src/pages/termos.astro','src/pages/privacidade.astro']){
   const source=readFileSync(new URL('../'+file,import.meta.url),'utf8');assert.doesNotMatch(source,/até (?:3|três) (?:profissionais|parceiros|empresas)/i);assert.match(source,/até (?:2|dois) (?:profissionais|parceiros|empresas)/i);
  }
 });
