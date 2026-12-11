@@ -35,16 +35,39 @@ jobs:
         with:
           node-version-file: .node-version
 
-      - name: Testar seleção e datas de publicação
+      - name: Verificar cadência de publicação
+        id: cadencia
+        shell: bash
+        run: |
+          set -euo pipefail
+          export ULTIMA_PUBLICACAO
+          ULTIMA_PUBLICACAO="$(git log -1 --format=%ct --grep='^Publicar 1 artigo com imagem automática$')"
+          node --input-type=module <<'JS'
+          import { appendFileSync } from "node:fs";
+          import { artigoPodePublicar } from "./scripts/lib/cadencia-artigos.mjs";
+          const timestamp = process.env.ULTIMA_PUBLICACAO;
+          const anterior = timestamp ? new Date(Number(timestamp) * 1000) : null;
+          const podePublicar = artigoPodePublicar(new Date(), anterior);
+          appendFileSync(process.env.GITHUB_OUTPUT, "publicar=" + podePublicar + "\n");
+          if (!podePublicar) {
+            appendFileSync(process.env.GITHUB_STEP_SUMMARY, "A cadência de um artigo de dois em dois dias não prevê nova publicação nesta execução.\n");
+          }
+          JS
+
+      - name: Testar seleção, datas e cadência de publicação
+        if: steps.cadencia.outputs.publicar == 'true'
         run: node --test tests/publicacao-pipeline.test.mjs tests/datas-artigos.test.mjs
 
       - name: Instalar dependências
+        if: steps.cadencia.outputs.publicar == 'true'
         run: npm ci
 
       - name: Validar texto antes de preparar a publicação
+        if: steps.cadencia.outputs.publicar == 'true'
         run: npm run validate:copy
 
       - name: Selecionar, preparar imagem e mover 1 artigo
+        if: steps.cadencia.outputs.publicar == 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -64,7 +87,7 @@ jobs:
           if [[ "$COUNT" -eq 0 ]]; then
             echo "SEM_ARTIGOS: não existem artigos em $SOURCE."
             {
-              echo "### Publicação diária"
+              echo "### Publicação de artigos"
               echo "Nenhum artigo pendente em \`$SOURCE\`."
             } >> "$GITHUB_STEP_SUMMARY"
             exit 0
@@ -142,7 +165,7 @@ jobs:
           PUBLISHED_SHA="$(git rev-parse HEAD)"
           echo "Artigo guardado no repositório no SHA $PUBLISHED_SHA; publicação no site por confirmar."
           {
-            echo "### Publicação diária"
+            echo "### Publicação de artigos"
             echo "**NO REPOSITÓRIO, A AGUARDAR PUBLICAÇÃO NO SITE:** \`$(basename "${FILES[0]}")\`"
             echo "Origem da seleção: **$SELECTION_SOURCE**"
             echo "O envio para o alojamento é solicitado a seguir. Só a conclusão do deploy e o sitemap público confirmam a publicação."
@@ -182,7 +205,7 @@ jobs:
 
           # O Reel é disparado já aqui e o próprio workflow de Reels confirma o
           # deployment Production antes de gerar. Assim um watcher lento do Pages
-          # nunca consegue impedir o Reel diário de arrancar.
+          # nunca consegue impedir a geração do Reel de arrancar.
           REEL_DISPATCHED=false
           for attempt in 1 2 3; do
             if gh api --method POST "repos/$GITHUB_REPOSITORY/dispatches" \

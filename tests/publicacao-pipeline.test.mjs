@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { datasEditoriais } from "../src/lib/datas-editoriais.mjs";
+import { artigoPodePublicar } from "../scripts/lib/cadencia-artigos.mjs";
 import { selecionarArtigo } from "../scripts/selecionar-artigo-publicacao.mjs";
 
 test("rascunho de agosto publicado em setembro apresenta a publicação de setembro", () => {
@@ -33,4 +34,28 @@ test("artigos publicados nunca são sobrescritos", () => {
   assert.throws(() => selecionarArtigo({ fila: "antigo.mdx", pendentes: ["antigo.mdx"], publicados: ["antigo.mdx"] }), /já publicado/);
   assert.throws(() => selecionarArtigo({ fila: "../artigos/antigo.mdx", pendentes: [], publicados: [] }), /inválida/);
   assert.equal(selecionarArtigo({ fila: "antigo.mdx", pendentes: [], publicados: ["antigo.mdx"] }), "");
+});
+
+test("cadência alterna dias incluindo mudanças de mês e de ano", () => {
+  for (const [dia, esperado] of [
+    ["2026-12-10", false], ["2026-12-11", true], ["2026-12-12", false],
+    ["2026-12-13", true], ["2026-12-31", true], ["2027-01-01", false], ["2027-01-02", true],
+  ]) {
+    assert.equal(artigoPodePublicar(new Date(dia + "T08:00:00Z")), esperado, dia);
+  }
+});
+
+test("repetir uma execução ou publicar num dia imediatamente anterior bloqueia avanço", () => {
+  const agora = new Date("2026-12-13T08:00:00Z");
+  assert.equal(artigoPodePublicar(agora, new Date("2026-12-13T08:00:00Z")), false);
+  assert.equal(artigoPodePublicar(agora, new Date("2026-12-12T08:00:00Z")), false);
+  assert.equal(artigoPodePublicar(agora, new Date("2026-12-11T08:00:00Z")), true);
+});
+
+test("o calendário usa o dia de Lisboa na passagem para a meia-noite de verão", () => {
+  const lisboaAntes = new Date("2027-07-01T22:59:59Z");
+  const lisboaDepois = new Date("2027-07-01T23:00:00Z");
+  assert.equal(artigoPodePublicar(lisboaAntes), true);
+  assert.equal(artigoPodePublicar(lisboaDepois), false);
+  assert.equal(artigoPodePublicar(new Date("2027-07-03T07:00:00Z"), lisboaDepois), false);
 });
