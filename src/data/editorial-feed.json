@@ -1,11 +1,11 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-11T08:04:42.965Z",
+  "generatedAt": "2026-12-11T08:07:10.006Z",
   "description": "Estado editorial público do Guia do Proprietário. Exclui as páginas programáticas de IMI e preços por concelho.",
   "summary": {
     "planned": 88,
     "written": 187,
-    "published": 168,
+    "published": 169,
     "newsOnline": 21
   },
   "articles": [
@@ -1568,14 +1568,14 @@
       "priority": null,
       "channel": null,
       "level": "essencial",
-      "status": "written",
+      "status": "published",
       "planned": false,
       "written": true,
-      "published": false,
+      "published": true,
       "file": "garagem-subterranea-inundacao.mdx",
       "arrivedAt": "2026-11-28T14:45:10Z",
-      "publishedAt": null,
-      "url": null
+      "publishedAt": "2026-12-11T08:02:10Z",
+      "url": "https://guiadoproprietario.pt/casa/garagem-subterranea-inundacao/"
     },
     {
       "id": "EXTRA-051",
