@@ -1,0 +1,284 @@
+---
+import Squeeze from "../layouts/Squeeze.astro";
+
+const produto = "FireAngel FA6813";
+const titulo = "Detetor de monóxido de carbono FireAngel FA6813 | Guia do Proprietário";
+const descricao = "Tem esquentador a gás em casa? Conheça o detetor de monóxido de carbono FireAngel FA6813 e consulte o preço na Amazon.es.";
+const imagem = "/imagens/campanhas/fireangel-fa6813.jpg";
+const amazon = "https://www.amazon.es/dp/B0CKWGSX22?th=1";
+const fabricante = "https://www.fireangel.co.uk/products/fa6813-carbon-monoxide-alarm/";
+const manual = "https://www.fireangel.co.uk/wp-content/uploads/2025/08/GN6405R2-FA6812-FA6813-EU-Manual-Draft-7.pdf";
+const dgs = "https://www.dgs.pt/em-destaque/tempestade-kristin-cuidados-essenciais-e-comportamentos-seguros.aspx";
+---
+
+<Squeeze {titulo} {descricao} imagemOg={imagem} medicao={false}>
+  <div class="campaign">
+    <section class="intro" aria-labelledby="campaign-title">
+      <div class="wrap">
+        <div class="brand">
+          <img src="/imagens/marca/logotipo-horizontal-claro.svg" alt="Guia do Proprietário" width="190" height="40" />
+        </div>
+
+        <div class="hero">
+          <div class="hero-copy">
+            <h1 id="campaign-title">Tem esquentador a gás em casa?</h1>
+            <p class="lead">
+              O monóxido de carbono (CO) é invisível e não tem cheiro. O detetor
+              <strong>{produto}</strong> emite um alarme sonoro quando deteta níveis perigosos de CO.
+            </p>
+            <div class="purchase">
+              <a class="button" href={amazon} data-buy>Ver preço na Amazon.es <span aria-hidden="true">↗</span></a>
+              <p>Consulte o preço, stock e entrega para Portugal na Amazon.es.</p>
+            </div>
+          </div>
+
+          <figure class="product">
+            <img src={imagem} alt="Detetor de monóxido de carbono FireAngel FA6813 com a sua embalagem" width="650" height="650" fetchpriority="high" />
+            <figcaption>{produto} <span>FA6813-EUX10</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="specs wrap" aria-labelledby="specs-title">
+      <h2 id="specs-title">O que este detetor oferece</h2>
+      <dl>
+        <div>
+          <dt>10 anos</dt>
+          <dd>Vida útil do sensor, segundo o fabricante.</dd>
+        </div>
+        <div>
+          <dt>2 pilhas AA</dt>
+          <dd>Incluídas e substituíveis quando o detetor avisa que estão fracas.</dd>
+        </div>
+        <div>
+          <dt>Alarme de 85 dB</dt>
+          <dd>Medido a 3 metros. Tem um botão para testar o alarme.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="questions wrap" aria-labelledby="questions-title">
+      <h2 id="questions-title">Antes de comprar</h2>
+      <details>
+        <summary>O que deteta este alarme?</summary>
+        <p>Deteta monóxido de carbono (CO). Para detetar fumo ou fugas de gás natural, são necessários detetores próprios.</p>
+      </details>
+      <details>
+        <summary>Onde devo instalar o detetor?</summary>
+        <p>Siga as instruções de localização, montagem e teste do <a href={manual}>manual do fabricante (PDF)</a>. Mantenha a ventilação e a manutenção regular dos aparelhos a gás.</p>
+      </details>
+      <details>
+        <summary>O que faço se o alarme tocar?</summary>
+        <p>Saia imediatamente para o ar livre, ligue 112 do exterior e aguarde indicação antes de voltar a entrar. Consulte as <a href={dgs}>orientações da Direção-Geral da Saúde</a>.</p>
+      </details>
+    </section>
+
+    <div class="wrap">
+      <section class="closing" aria-labelledby="closing-title">
+        <div>
+          <h2 id="closing-title">Detetor {produto}</h2>
+          <p>Consulte o preço e a disponibilidade para a sua morada.</p>
+        </div>
+        <a class="button" href={amazon} data-buy>Ver preço na Amazon.es <span aria-hidden="true">↗</span></a>
+      </section>
+
+      <footer class="footer">
+        <span>Guia do Proprietário</span>
+        <div>
+          <a href={fabricante}>Imagem e ficha do fabricante</a>
+          <a href="/privacidade/">Privacidade</a>
+          <a href="/cookies/">Cookies</a>
+        </div>
+      </footer>
+    </div>
+
+    <div class="dock" data-dock>
+      <a class="button" href={amazon}>Ver preço na Amazon.es <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</Squeeze>
+
+<script>
+  const dock = document.querySelector<HTMLElement>("[data-dock]");
+  const buttons = Array.from(document.querySelectorAll<HTMLAnchorElement>("[data-buy]"));
+
+  if (dock && "IntersectionObserver" in window) {
+    const visibleButtons = new Set<Element>();
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.intersectionRatio >= 1) {
+          visibleButtons.add(entry.target);
+        } else {
+          visibleButtons.delete(entry.target);
+        }
+      }
+      dock.hidden = visibleButtons.size > 0;
+    }, { threshold: 1 });
+
+    buttons.forEach((button) => observer.observe(button));
+  }
+</script>
+
+<style>
+  :global(body) {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: #f7f5ec;
+    color: #18332e;
+  }
+
+  .campaign {
+    --ink: #18332e;
+    --forest: #15362f;
+    --cream: #f7f5ec;
+    --gold: #ffd483;
+    --line: #c9cfc1;
+    --muted: #435b53;
+    line-height: 1.55;
+  }
+
+  .campaign :is(h1, h2, p, figure, dl, dd) { margin: 0; }
+  .campaign h1, .campaign h2 { text-wrap: balance; }
+  .campaign a { color: inherit; }
+  .campaign :is(a, summary):focus-visible {
+    outline: 3px solid #317362;
+    outline-offset: 4px;
+  }
+
+  .wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+  .intro {
+    color: var(--cream);
+    background: radial-gradient(ellipse at 87% 45%, #285649, var(--forest) 66%);
+    padding-block: 24px clamp(36px, 6vw, 88px);
+  }
+  .campaign .intro :focus-visible { outline-color: #fff3da; }
+  .brand { display: flex; padding-bottom: 20px; border-bottom: 1px solid #ffffff36; }
+  .brand img { display: block; width: 184px; height: auto; }
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr);
+    gap: clamp(32px, 7vw, 96px);
+    align-items: center;
+    padding-top: clamp(34px, 5vw, 72px);
+  }
+  .hero h1 {
+    font-size: clamp(2.55rem, 5.3vw, 4.65rem);
+    line-height: 1.02;
+    letter-spacing: -0.052em;
+    font-weight: 780;
+  }
+  .hero .lead { max-width: 46ch; margin-top: 21px; font-size: clamp(1.05rem, 1.65vw, 1.23rem); color: #e5eee7; }
+  .lead strong { color: #fff9ec; }
+  .purchase { margin-top: 25px; }
+  .purchase p { margin-top: 9px; font-size: .85rem; color: #d7e5dc; }
+  .campaign .button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: .75em;
+    box-sizing: border-box;
+    min-height: 54px;
+    max-width: 100%;
+    padding: 12px 21px;
+    border-radius: 8px;
+    background: var(--gold);
+    color: #202b23;
+    text-decoration: none;
+    text-align: center;
+    font-size: 1.025rem;
+    font-weight: 750;
+  }
+  .campaign .button:hover { background: #ffe4ab; }
+  .button span { font-size: 1.12em; }
+
+  .product {
+    overflow: hidden;
+    width: 100%;
+    max-width: 440px;
+    justify-self: end;
+    background: #fff;
+    color: var(--ink);
+    border-radius: 17px;
+  }
+  .product img { display: block; width: 100%; height: auto; }
+  .product figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 4px 16px;
+    padding: 15px 19px;
+    border-top: 1px solid #e6e9e1;
+    font-weight: 750;
+  }
+  .product figcaption span { font-size: .79rem; color: var(--muted); font-weight: 600; }
+
+  .specs { padding-block: clamp(38px, 6vw, 77px); }
+  .campaign h2 { font-size: clamp(1.65rem, 3.5vw, 2.45rem); line-height: 1.13; letter-spacing: -.032em; }
+  .specs dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; margin-top: 21px; }
+  .specs dl div { background: #fffdf6; border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
+  .specs dt { font-weight: 770; font-size: 1.28rem; line-height: 1.25; }
+  .specs dd { color: var(--muted); margin-top: 6px; }
+
+  .questions { max-width: 760px; padding-bottom: clamp(38px, 6vw, 72px); }
+  .questions h2 { margin-bottom: 19px; }
+  .questions details { border-top: 1px solid var(--line); }
+  .questions details:last-child { border-bottom: 1px solid var(--line); }
+  .questions summary { padding: 15px 4px; font-weight: 700; cursor: pointer; }
+  .questions p { padding: 0 4px 18px; color: var(--muted); }
+  .questions p a, .footer a { text-underline-offset: .16em; }
+
+  .closing {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: clamp(23px, 4vw, 44px);
+    border-radius: 14px;
+    color: var(--cream);
+    background: var(--forest);
+  }
+  .campaign .closing :focus-visible { outline-color: #fff3da; }
+  .closing h2 { font-size: clamp(1.45rem, 3vw, 2.1rem); }
+  .closing p { color: #e5eee7; margin-top: 8px; }
+  .footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px 24px;
+    color: var(--muted);
+    padding-block: 24px 29px;
+    font-size: .85rem;
+  }
+  .footer div { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+  .dock { display: none; }
+
+  @media (max-width: 740px) {
+    .wrap { width: min(480px, calc(100% - 36px)); }
+    .intro { padding-top: 16px; }
+    .brand { padding-bottom: 14px; }
+    .brand img { width: 160px; }
+    .hero { grid-template-columns: minmax(0, 1fr); gap: 22px; padding-top: 27px; }
+    .hero h1 { font-size: clamp(2.2rem, 9.5vw, 3.6rem); }
+    .hero .lead { margin-top: 14px; }
+    .purchase { margin-top: 18px; }
+    .campaign .button { width: 100%; padding-inline: 9px; }
+    .product { justify-self: center; max-width: 355px; }
+    .specs dl { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    .specs dl div { padding: 13px 15px; }
+    .footer { padding-bottom: calc(102px + env(safe-area-inset-bottom)); }
+    .dock:not([hidden]) {
+      display: block;
+      position: fixed;
+      z-index: 4;
+      inset: auto 0 0;
+      padding: 9px 18px calc(9px + env(safe-area-inset-bottom));
+      background: var(--forest);
+      border-top: 1px solid #ffffff40;
+    }
+    .dock .button { display: flex; width: min(480px, 100%); margin-inline: auto; }
+    .campaign .dock :focus-visible { outline-color: #fff3da; }
+  }
+</style>
