@@ -1,10 +1,10 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-11T15:06:27.947Z",
+  "generatedAt": "2026-12-12T12:15:15.870Z",
   "description": "Estado editorial público do Guia do Proprietário. Exclui as páginas programáticas de IMI e preços por concelho.",
   "summary": {
     "planned": 88,
-    "written": 187,
+    "written": 188,
     "published": 169,
     "newsOnline": 21
   },
@@ -1416,6 +1416,22 @@
       "arrivedAt": "2026-09-09T16:39:29.978Z",
       "publishedAt": "2026-09-09T16:39:29.978Z",
       "url": "https://guiadoproprietario.pt/casa/renovar-janelas-casa/"
+    },
+    {
+      "id": "EXTRA-066",
+      "title": "Como prevenir a intoxicação por monóxido de carbono se tem esquentador a gás",
+      "pillar": "casa",
+      "priority": null,
+      "channel": null,
+      "level": "essencial",
+      "status": "written",
+      "planned": false,
+      "written": true,
+      "published": false,
+      "file": "monoxido-de-carbono-esquentador-gas.mdx",
+      "arrivedAt": "2026-12-12T12:13:06Z",
+      "publishedAt": null,
+      "url": null
     },
     {
       "id": "EXTRA-054",
