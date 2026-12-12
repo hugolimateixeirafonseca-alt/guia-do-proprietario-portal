@@ -5,7 +5,8 @@ const produto = "FireAngel FA6813";
 const titulo = "Detetor de monóxido de carbono FireAngel FA6813 | Guia do Proprietário";
 const descricao = "Tem esquentador a gás em casa? Conheça o detetor de monóxido de carbono FireAngel FA6813 e consulte o preço na Amazon.es.";
 const imagem = "/imagens/campanhas/fireangel-fa6813.jpg";
-const amazon = "https://www.amazon.es/dp/B0CKWGSX22?th=1";
+const amazon = "https://www.amazon.es/dp/B0CKWGSX22?th=1&tag=guiadoproprie-21";
+const notaAfiliado = "Link de afiliado. Posso receber uma comissão por compras elegíveis.";
 const fabricante = "https://www.fireangel.co.uk/products/fa6813-carbon-monoxide-alarm/";
 const manual = "https://www.fireangel.co.uk/wp-content/uploads/2025/08/GN6405R2-FA6812-FA6813-EU-Manual-Draft-7.pdf";
 const dgs = "https://www.dgs.pt/em-destaque/tempestade-kristin-cuidados-essenciais-e-comportamentos-seguros.aspx";
@@ -26,7 +27,8 @@ const dgs = "https://www.dgs.pt/em-destaque/tempestade-kristin-cuidados-essencia
               O monóxido de carbono (CO) é invisível e não tem cheiro. O detetor <strong>{produto}</strong> emite um alarme sonoro quando deteta níveis perigosos de CO.
             </p>
             <div class="purchase">
-              <a class="button" href={amazon} data-buy>Ver preço na Amazon.es <span aria-hidden="true">↗</span></a>
+              <a class="button" href={amazon} rel="sponsored" aria-describedby="afiliado-principal" data-buy>Ver preço na Amazon.es <span aria-hidden="true">↗</span></a>
+              <p id="afiliado-principal">{notaAfiliado}</p>
               <p>Consulte o preço, stock e entrega para Portugal na Amazon.es.</p>
             </div>
           </div>
@@ -79,7 +81,10 @@ const dgs = "https://www.dgs.pt/em-destaque/tempestade-kristin-cuidados-essencia
           <h2 id="closing-title">Detetor {produto}</h2>
           <p>Consulte o preço e a disponibilidade para a sua morada.</p>
         </div>
-        <a class="button" href={amazon} data-buy>Ver preço na Amazon.es <span aria-hidden="true">↗</span></a>
+        <div class="closing-action">
+          <a class="button" href={amazon} rel="sponsored" aria-describedby="afiliado-final" data-buy>Ver preço na Amazon.es <span aria-hidden="true">↗</span></a>
+          <p id="afiliado-final">{notaAfiliado}</p>
+        </div>
       </section>
 
       <footer class="footer">
@@ -89,11 +94,13 @@ const dgs = "https://www.dgs.pt/em-destaque/tempestade-kristin-cuidados-essencia
           <a href="/privacidade/">Privacidade</a>
           <a href="/cookies/">Cookies</a>
         </div>
+        <p class="affiliate-identity">Como afiliado da Amazon, recebo comissões por compras elegíveis.</p>
       </footer>
     </div>
 
     <div class="dock" data-dock>
-      <a class="button" href={amazon}>Ver preço na Amazon.es <span aria-hidden="true">↗</span></a>
+      <a class="button" href={amazon} rel="sponsored" aria-describedby="afiliado-fixo">Ver preço na Amazon.es <span aria-hidden="true">↗</span></a>
+      <p id="afiliado-fixo">{notaAfiliado}</p>
     </div>
   </div>
 </Squeeze>
@@ -171,6 +178,7 @@ const dgs = "https://www.dgs.pt/em-destaque/tempestade-kristin-cuidados-essencia
   .lead strong { color: #fff9ec; }
   .purchase { margin-top: 25px; }
   .purchase p { margin-top: 9px; font-size: .85rem; color: #d7e5dc; }
+  .purchase p + p { margin-top: 3px; }
   .campaign .button {
     display: inline-flex;
     justify-content: center;
@@ -242,6 +250,8 @@ const dgs = "https://www.dgs.pt/em-destaque/tempestade-kristin-cuidados-essencia
   .campaign .closing :focus-visible { outline-color: #fff3da; }
   .closing h2 { font-size: clamp(1.45rem, 3vw, 2.1rem); }
   .closing p { color: #e5eee7; margin-top: 8px; }
+  .closing-action { max-width: 290px; }
+  .closing-action p { margin-top: 6px; font-size: .85rem; }
   .footer {
     display: flex;
     flex-wrap: wrap;
@@ -251,6 +261,7 @@ const dgs = "https://www.dgs.pt/em-destaque/tempestade-kristin-cuidados-essencia
     padding-block: 24px 29px;
     font-size: .85rem;
   }
+  .affiliate-identity { flex-basis: 100%; }
   .footer div { display: flex; flex-wrap: wrap; gap: 8px 18px; }
   .dock { display: none; }
 
@@ -267,7 +278,8 @@ const dgs = "https://www.dgs.pt/em-destaque/tempestade-kristin-cuidados-essencia
     .product { justify-self: center; max-width: 355px; }
     .specs dl { grid-template-columns: minmax(0, 1fr); gap: 8px; }
     .specs dl div { padding: 13px 15px; }
-    .footer { padding-bottom: calc(102px + env(safe-area-inset-bottom)); }
+    .closing-action { width: 100%; max-width: none; }
+    .footer { padding-bottom: calc(114px + env(safe-area-inset-bottom)); }
     .dock:not([hidden]) {
       display: block;
       position: fixed;
@@ -278,6 +290,7 @@ const dgs = "https://www.dgs.pt/em-destaque/tempestade-kristin-cuidados-essencia
       border-top: 1px solid #ffffff40;
     }
     .dock .button { display: flex; width: min(480px, 100%); margin-inline: auto; }
+    .dock p { color: #d7e5dc; margin-top: 4px; font-size: .81rem; text-align: center; }
     .campaign .dock :focus-visible { outline-color: #fff3da; }
   }
 </style>
