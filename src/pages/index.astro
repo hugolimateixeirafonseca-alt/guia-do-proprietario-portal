@@ -37,22 +37,45 @@ const perguntasDoDia = [
 });
 ---
 <BaseLayout>
+  <section class="home-co" aria-labelledby="home-co-title">
+    <div class="container home-co-card">
+      <div class="home-co-copy">
+        <p class="home-co-topic">Segurança em casa</p>
+        <h1 id="home-co-title">O monóxido de carbono não tem cheiro.</h1>
+        <p class="home-co-summary">Tem esquentador a gás em casa? Saiba como reduzir o risco e o que fazer se o alarme tocar.</p>
+        <a class="home-co-link" href="/casa/monoxido-de-carbono-esquentador-gas/">
+          Ler o guia de prevenção <span aria-hidden="true">→</span>
+        </a>
+      </div>
+      <img
+        class="home-co-image"
+        src="/imagens/destaques/esquentador-monoxido-1280.webp"
+        srcset="/imagens/destaques/esquentador-monoxido-640.webp 640w, /imagens/destaques/esquentador-monoxido-1280.webp 1280w"
+        sizes="(max-width: 720px) calc(100vw - 44px), (max-width: 1224px) 49vw, 580px"
+        alt="Esquentador a gás com uma chama azul visível numa cozinha pouco iluminada"
+        width="1280"
+        height="854"
+        fetchpriority="high"
+      />
+    </div>
+  </section>
+
   <section class="home-start" aria-labelledby="home-start-title">
     <div class="container">
-      <h1 id="home-start-title">O que precisa de tratar em casa?</h1>
+      <h2 id="home-start-title">O que precisa de tratar em casa?</h2>
       <div class="home-start-grid">
         <a class="home-start-card home-start-primary" href="/servicos-limpeza/">
-          <h2>Precisa de uma limpeza?</h2>
+          <h3>Precisa de uma limpeza?</h3>
           <p>Peça propostas a profissionais da sua zona para uma limpeza regular, profunda ou pós-obras. O pedido é gratuito e sem compromisso.</p>
           <span>Pedir orçamento de limpeza <span aria-hidden="true">→</span></span>
         </a>
         <a class="home-start-card home-start-partners" href="https://parceiros.guiadoproprietario.pt/aderir">
-          <h2>Presta serviços de limpeza?</h2>
+          <h3>Presta serviços de limpeza?</h3>
           <p>Candidate-se à rede e consulte pedidos na sua zona após aprovação.</p>
           <span>Ver condições de adesão <span aria-hidden="true">→</span></span>
         </a>
         <a class="home-start-card" href="/simuladores/valor-liquido-venda/">
-          <h2>Quanto lhe sobra se vender a casa?</h2>
+          <h3>Quanto lhe sobra se vender a casa?</h3>
           <p>Estime quanto poderá receber depois da comissão, do crédito e de outros custos.</p>
           <span>Simular o valor líquido <span aria-hidden="true">→</span></span>
         </a>
@@ -176,11 +199,103 @@ const perguntasDoDia = [
 </BaseLayout>
 
 <style>
+  .home-co {
+    padding-block: clamp(14px, 2.5vw, 34px);
+    background: var(--paper);
+  }
+  .home-co-card {
+    display: grid;
+    grid-template-areas: "copy photo";
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr);
+    overflow: hidden;
+    border-radius: 18px;
+    color: #fffaf0;
+    background: #102a31;
+  }
+  .home-co-copy {
+    grid-area: copy;
+    align-self: center;
+    min-width: 0;
+    padding: clamp(27px, 4.5vw, 66px);
+  }
+  .home-co-topic {
+    margin: 0 0 12px;
+    color: #f0d7a4;
+    font-size: .75rem;
+    font-weight: 780;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+  .home-co h1 {
+    max-width: 16ch;
+    margin: 0;
+    font-size: clamp(36px, 4.65vw, 65px);
+    line-height: 1.02;
+    letter-spacing: -.055em;
+    text-wrap: balance;
+  }
+  .home-co-summary {
+    max-width: 44ch;
+    margin: 18px 0 0;
+    color: #edf2eb;
+    font-size: clamp(.99rem, 1.65vw, 1.13rem);
+    line-height: 1.45;
+  }
+  .home-co-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 48px;
+    max-width: 100%;
+    margin-top: 21px;
+    padding: 8px 17px;
+    border-radius: 7px;
+    color: #112b32;
+    background: #f0d7a4;
+    font-weight: 780;
+    text-decoration: none;
+  }
+  .home-co-link:hover {
+    background: #fae7be;
+    text-decoration: underline;
+    text-underline-offset: .19em;
+  }
+  .home-co-link:focus-visible {
+    outline: 3px solid #fffaf0;
+    outline-offset: 4px;
+  }
+  .home-co-image {
+    grid-area: photo;
+    align-self: stretch;
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 340px;
+    object-fit: cover;
+    object-position: center;
+  }
+  @media (max-width: 720px) {
+    .home-co-card {
+      grid-template-areas: "photo" "copy";
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .home-co-image {
+      height: clamp(118px, 40vw, 235px);
+      min-height: 0;
+    }
+    .home-co-copy { padding: clamp(17px, 5vw, 29px); }
+    .home-co-topic { margin-bottom: 7px; }
+    .home-co h1 { font-size: clamp(29px, 8.3vw, 46px); }
+    .home-co-summary { margin-top: 11px; }
+    .home-co-link { margin-top: 15px; }
+  }
+
   .home-start {
     padding: clamp(24px, 4.5vw, 64px) 0 clamp(24px, 3.5vw, 52px);
     background: linear-gradient(120deg, var(--cream), var(--green-soft));
   }
-  .home-start h1 {
+  #home-start-title {
     margin: 0 0 clamp(16px, 2.4vw, 28px);
     font-size: clamp(28px, 4vw, 54px);
     text-wrap: balance;
@@ -212,7 +327,7 @@ const perguntasDoDia = [
     border-color: #ded0b3;
     background: #faf4e5;
   }
-  .home-start-card h2 {
+  .home-start-card h3 {
     margin: 0;
     font-size: clamp(21px, 2.25vw, 34px);
     text-wrap: balance;
