@@ -1,11 +1,11 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-15T08:03:32.842Z",
+  "generatedAt": "2026-12-15T08:09:05.211Z",
   "description": "Estado editorial público do Guia do Proprietário. Exclui as páginas programáticas de IMI e preços por concelho.",
   "summary": {
     "planned": 88,
     "written": 188,
-    "published": 170,
+    "published": 171,
     "newsOnline": 21
   },
   "articles": [
@@ -1904,14 +1904,14 @@
       "priority": null,
       "channel": null,
       "level": "detalhado",
-      "status": "written",
+      "status": "published",
       "planned": false,
       "written": true,
-      "published": false,
+      "published": true,
       "file": "imi-ano-da-venda.mdx",
       "arrivedAt": "2026-11-28T14:45:10Z",
-      "publishedAt": null,
-      "url": null
+      "publishedAt": "2026-12-15T08:01:29Z",
+      "url": "https://guiadoproprietario.pt/impostos/imi-ano-da-venda/"
     },
     {
       "id": "EXTRA-208",
