@@ -1,4 +1,5 @@
 const origins = new Map([
+  ['/servicos-limpeza/pedido-direto/', 'landing-limpeza-pedido-direto'],
   ['/servicos-limpeza/plataforma/', 'landing-limpeza-plataforma'],
   ['/servicos-limpeza/mais-tempo/', 'landing-limpeza-mais-tempo'],
 ]);

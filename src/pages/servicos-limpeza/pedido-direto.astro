@@ -1,0 +1,75 @@
+---
+import Squeeze from "../../layouts/Squeeze.astro";
+import CleaningQuoteForm from "../../components/cleaning/CleaningQuoteForm.astro";
+import "../../styles/limpezas.css";
+
+const services = [
+  ["regular", "Regular"],
+  ["profunda", "Profunda"],
+  ["pos_obra", "Pós-obras"],
+  ["mudanca", "Mudança"],
+];
+---
+<Squeeze titulo="Peça uma limpeza | Guia do Proprietário" descricao="Escolha o tipo de limpeza e indique onde precisa de ajuda. Envie um pedido gratuito e sem compromisso." robots="noindex,follow">
+  <div class="direct">
+    <header class="direct-brand"><span aria-hidden="true">g.</span> Guia do Proprietário</header>
+    <main>
+      <h1>Precisa de uma limpeza?</h1>
+      <p class="intro">Escolha o serviço e indique onde precisa de ajuda.</p>
+      <form class="starter" data-cleaning-starter data-landing-test-form>
+        <fieldset>
+          <legend>Que tipo de limpeza precisa?</legend>
+          <div class="choices">
+            {services.map(([value, name]) => (
+              <label>
+                <input type="radio" name="starter_service" value={value} required />
+                <span>{name}</span>
+              </label>
+            ))}
+          </div>
+          <a href="#pedido" data-landing-test-cta>Precisa de outro tipo de limpeza?</a>
+        </fieldset>
+        <label class="postal" for="direct-postal">Código postal</label>
+        <input id="direct-postal" name="starter_postal" inputmode="numeric" autocomplete="postal-code"
+          placeholder="Ex. 1050-123" pattern="[0-9]{4}-[0-9]{3}" maxlength="8" required aria-describedby="starter-error" />
+        <p id="starter-error" role="alert"></p>
+        <button class="continue" type="submit" data-landing-test-cta>Continuar <span aria-hidden="true">→</span></button>
+        <p class="note">O pedido é gratuito e sem compromisso.</p>
+      </form>
+      <CleaningQuoteForm initiallyHidden title="O seu pedido de limpeza" />
+      <noscript><p>Ative o JavaScript para preencher e enviar o pedido de limpeza.</p></noscript>
+    </main>
+    <footer><a href="/privacidade/">Privacidade</a><a href="/termos/">Termos</a><button type="button" data-cookie-settings>Preferências de cookies</button></footer>
+  </div>
+</Squeeze>
+<script>
+  import "../../scripts/landings/limpezas.js";
+  import "../../scripts/landings/landing-test.js";
+</script>
+<style>
+  .direct { min-height: 100vh; color: #203d31; background: #fdfcf9; }
+  .direct-brand { display: flex; align-items: center; gap: .75rem; border-bottom: 1px solid #d7dfd9; padding: 1rem clamp(1.25rem, 5vw, 4rem); font-weight: 750; }
+  .direct-brand span { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: .6rem; color: white; background: #244638; font-size: 1.4rem; }
+  main { width: min(100% - 2.5rem, 36rem); margin: 0 auto; padding: clamp(2rem, 6vw, 4rem) 0 2rem; }
+  h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.05; letter-spacing: -.045em; text-align: center; }
+  .intro, .note { text-align: center; color: #48554e; }
+  .intro { margin: .85rem 0 1.75rem; }
+  fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+  legend, .postal { font-weight: 750; }
+  .choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; margin: .65rem 0; }
+  .choices input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .choices span, #direct-postal { background: white; border: 1px solid #abb8af; border-radius: .6rem; }
+  .choices span { display: flex; align-items: center; min-height: 3.25rem; padding: .65rem .85rem; font-weight: 650; cursor: pointer; }
+  .choices input:checked + span { outline: 2px solid #276443; outline-offset: -2px; background: #eaf3ed; }
+  .choices input:focus-visible + span { outline: 3px solid #244638; outline-offset: 2px; }
+  .starter a, footer a, footer button { color: inherit; text-decoration: underline; }
+  .starter a, footer { font-size: .875rem; }
+  .postal { display: block; margin: 1rem 0 .45rem; }
+  #direct-postal { box-sizing: border-box; width: 100%; padding: .8rem; color: #203d31; font: inherit; }
+  #starter-error { color: #9c2525; }
+  #starter-error:empty { display: none; }
+  .continue { width: 100%; margin-top: 1rem; padding: .85rem; border: 0; border-radius: .6rem; background: #244638; color: white; font: inherit; font-weight: 750; cursor: pointer; }
+  .note { margin: .7rem 0 1.5rem; font-size: .9rem; }
+  footer { padding: 1rem 1.25rem 1.5rem; display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem 1rem; }
+  footer button { border: 0; padding: 0; background: none; font: inherit; cursor: pointer; }
+</style>

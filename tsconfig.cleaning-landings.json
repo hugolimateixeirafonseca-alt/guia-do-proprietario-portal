@@ -5,6 +5,7 @@
     "src/env.d.ts",
     "src/pages/servicos-limpeza/index.astro",
     "src/pages/servicos-limpeza/plataforma.astro",
+    "src/pages/servicos-limpeza/pedido-direto.astro",
     "src/pages/servicos-limpeza/mais-tempo.astro",
     "src/components/cleaning/**/*.astro",
     "src/layouts/Squeeze.astro"
