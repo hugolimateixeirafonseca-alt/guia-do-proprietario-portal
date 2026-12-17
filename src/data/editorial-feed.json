@@ -1,11 +1,11 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-17T08:03:59.177Z",
+  "generatedAt": "2026-12-17T08:07:49.922Z",
   "description": "Estado editorial público do Guia do Proprietário. Exclui as páginas programáticas de IMI e preços por concelho.",
   "summary": {
     "planned": 88,
     "written": 188,
-    "published": 171,
+    "published": 172,
     "newsOnline": 21
   },
   "articles": [
@@ -1888,14 +1888,14 @@
       "priority": null,
       "channel": null,
       "level": "detalhado",
-      "status": "written",
+      "status": "published",
       "planned": false,
       "written": true,
-      "published": false,
+      "published": true,
       "file": "inventario-entrada-casa-arrendada.mdx",
       "arrivedAt": "2026-11-28T14:45:10Z",
-      "publishedAt": null,
-      "url": null
+      "publishedAt": "2026-12-17T08:01:40Z",
+      "url": "https://guiadoproprietario.pt/arrendar/inventario-entrada-casa-arrendada/"
     },
     {
       "id": "EXTRA-048",
