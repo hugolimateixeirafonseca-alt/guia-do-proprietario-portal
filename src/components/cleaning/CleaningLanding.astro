@@ -59,7 +59,7 @@ const steps = warm ? [
           <div class="cl-starter-location"><label for="starter-postal">{warm ? "Onde precisa?" : "Código postal"}</label><input id="starter-postal" name="starter_postal" type="text" inputmode="numeric" autocomplete="postal-code" placeholder="1234-567" pattern="[0-9]{4}-[0-9]{3}" maxlength="8" required aria-describedby="starter-error"/></div>
           <button type="submit" class="cl-button cl-starter-submit" data-landing-test-cta>{warm ? "Continuar o meu pedido" : "Pedir propostas de limpeza"}<Icon name="arrow"/></button>
           <p id="starter-error" class="cl-starter-error" role="alert"></p>
-          <p class="cl-starter-note">{warm && <>Depois, indique o espaço e a sua preferência de horário.<br/></>}Até 2 parceiros podem contactar consigo.</p>
+          <p class="cl-starter-note">{warm && <>Depois, indique o espaço e a sua preferência de horário.<br/></>}Um parceiro da sua zona poderá contactar consigo.</p>
         </form>
       </div>
     </section>
@@ -79,7 +79,7 @@ const steps = warm ? [
     <section class="cl-section cl-faq cl-wrap" id="perguntas"><h2>Antes de começar</h2>
       <details><summary>O pedido tem algum custo?</summary><p>Enviar o pedido é gratuito. O serviço de limpeza é pago ao profissional, nas condições que acordarem.</p></details>
       <details><summary>Tenho de contratar?</summary><p>Não. Receba as propostas, esclareça as suas dúvidas e só avance se fizer sentido para si.</p></details>
-      <details><summary>Quem vai contactar-me?</summary><p>Até 2 parceiros adequados à sua localização, ao serviço e à disponibilidade indicada podem receber o pedido e contactar consigo.</p></details>
+      <details><summary>Quem vai contactar-me?</summary><p>Só um parceiro recebe os dados deste pedido através do Guia do Proprietário. É selecionado de acordo com a sua localização, o serviço e a disponibilidade indicada.</p></details>
       <details><summary>Posso pedir uma limpeza para uma empresa?</summary><p>Sim. Selecione Escritórios e lojas e indique o espaço, a dimensão e as suas preferências.</p></details>
     </section>
     <section class="cl-closing"><div class="cl-wrap"><h2>{warm ? <>O primeiro passo é seu.<br/>A próxima limpeza pode ser deles.</> : <>Vamos tratar da sua<br/>próxima limpeza?</>}</h2><a href="#pedido" class="cl-button" data-landing-test-cta>{warm ? "Pedir propostas para a minha casa" : "Começar pedido"}<Icon name="arrow"/></a></div></section>

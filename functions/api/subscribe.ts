@@ -523,7 +523,9 @@ export const onRequestPost = async ({ request, env, waitUntil }: RequestContext)
   if (!emailOk) return json({ error: "invalid_email" }, 400);
   if (isCleaningLead && body.requestConfirmed !== true) return json({ ok: false, error: 'request-not-confirmed' }, 400);
     if (body.consent1 !== true) return json({ error: "invalid_consent" }, 400);
-  if (!consentText || !source || consentVersion !== expectedVersion) {
+  const priorCleaningVersion = isCleaningAlLead ? "alojamento-local-2026-11-c" : "limpeza-2026-11-d";
+  const cachedCleaningConsent = isCleaningLead && source !== "guia_limpeza_premium" && consentVersion === priorCleaningVersion;
+  if (!consentText || !source || (consentVersion !== expectedVersion && !cachedCleaningConsent)) {
     return json({ error: "invalid" }, 400);
   }
 
